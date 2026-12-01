@@ -1,0 +1,17 @@
+# 界面只依赖 PySide6 Essentials（QtWidgets / QtGui / QtSvg，约 80 MB；
+# 完整 PySide6 还会带上 Addons、WebEngine 等体积较大的模块）。
+PySide6-Essentials>=6.8,<7
+
+# 「音声 → 信息补全」访问 DLsite：requests 负责会话 / Cookie / 代理，
+# PySocks 让 requests 支持 socks5:// 代理（HTTP 代理不需要它）。
+requests>=2.31,<3
+PySocks>=1.7,<2
+
+# 「图片 → 重复图片查找」的图像处理依赖。惰性加载，只有打开该功能并
+# 开始查重时才会导入，不影响应用启动速度。
+Pillow>=10,<12
+numpy>=1.26,<3
+scipy>=1.11,<2
+scikit-image>=0.22,<1
+ImageHash>=4.3,<5
+PyWavelets>=1.5,<2  # ImageHash 的 whash 需要
