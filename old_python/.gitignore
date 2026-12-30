@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.idea/
+build/
+dist/
+*.egg-info/
+.venv/
+
+# 本地智能体数据（记忆、日志），不纳入版本库
+.workbuddy/

@@ -1,40 +1,63 @@
-﻿# 将 sakura 打包为可双击运行的 Windows exe。
-# 用法：
-#   .\build.ps1            # 目录版，推荐（启动快，dist\sakura\sakura.exe）
-#   .\build.ps1 -OneFile   # 单文件版（dist\sakura.exe，启动稍慢）
-param([switch]$OneFile)
+# sakura build script: Release build, then run the assertion tests by default.
+# Usage: .\build.ps1            (build + tests)
+#        .\build.ps1 -SkipTest  (build only)
+# Edit $DefaultDotnetCandidates below to change the default dotnet.exe lookup.
+param(
+    [string]$DotnetExe = "",
+    [switch]$SkipTest,
+    [switch]$NoRestore
+)
 
 $ErrorActionPreference = "Stop"
-Set-Location $PSScriptRoot
+$Root = Split-Path -Parent $MyInvocation.MyCommand.Path
+$DefaultDotnetCandidates = @(
+    (Join-Path (Split-Path -Parent $Root) "dotnet\dotnet.exe"),
+    "D:\dotnet\dotnet.exe"
+)
 
-python -c "import PyInstaller" | Out-Null
-if ($LASTEXITCODE -ne 0) {
-    Write-Host "未安装 PyInstaller。请先执行：" -ForegroundColor Yellow
-    Write-Host "  python -m pip install pyinstaller" -ForegroundColor Yellow
-    exit 1
+if (-not $DotnetExe) {
+    if ($env:SAKURA_DOTNET -and (Test-Path $env:SAKURA_DOTNET)) {
+        $DotnetExe = $env:SAKURA_DOTNET
+    } else {
+        foreach ($candidate in $DefaultDotnetCandidates) {
+            if (Test-Path $candidate) { $DotnetExe = $candidate; break }
+        }
+    }
+}
+if (-not $DotnetExe) {
+    $cmd = Get-Command dotnet -ErrorAction SilentlyContinue
+    if ($cmd) { $DotnetExe = $cmd.Source }
+}
+if (-not $DotnetExe -or -not (Test-Path $DotnetExe)) {
+    throw "dotnet.exe not found. Install the .NET SDK or pass -DotnetExe."
 }
 
-python tools\make_icon.py
-if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+$env:DOTNET_CLI_HOME = Join-Path $Root ".dotnet-home"
+$env:NUGET_PACKAGES = Join-Path $Root ".nuget"
+$env:DOTNET_CLI_TELEMETRY_OPTOUT = "1"
+$env:DOTNET_NOLOGO = "1"
 
-# 以 sakura.spec 为唯一构建入口：spec 里的 excludes 会挡掉与项目无关、
-# 但会被共用 Python 环境里的第三方库静态扫到的大体积依赖。
-# 若改用 main.py 作为入口，PyInstaller 会重新生成 spec 并覆盖掉 excludes。
-$pyinstallerArgs = @(
-    "-m", "PyInstaller",
-    "--noconfirm",
-    "--clean",
-    "sakura.spec"
-)
-if ($OneFile) { $env:SAKURA_ONEFILE = "1" } else { $env:SAKURA_ONEFILE = "0" }
+Push-Location $Root
+try {
+    $solution = Join-Path $Root "Sakura.sln"
+    if (-not $NoRestore) {
+        & $DotnetExe restore $solution
+        if ($LASTEXITCODE -ne 0) { throw "restore failed (exit $LASTEXITCODE)" }
+    }
+    & $DotnetExe build $solution -c Release --no-restore
+    if ($LASTEXITCODE -ne 0) { throw "build failed (exit $LASTEXITCODE)" }
 
-python @pyinstallerArgs
-if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    $exe = Join-Path $Root "src\Sakura.App\bin\Release\sakura.exe"
+    if (Test-Path $exe) {
+        $item = Get-Item $exe
+        "sakura.exe: {0:N0} bytes" -f $item.Length
+    }
 
-Write-Host ""
-if ($OneFile) {
-    Write-Host "打包完成：dist\sakura.exe" -ForegroundColor Green
-} else {
-    Write-Host "打包完成：dist\sakura\sakura.exe" -ForegroundColor Green
-    Write-Host "分发时请复制整个 dist\sakura 文件夹。"
+    if (-not $SkipTest) {
+        $tests = Join-Path $Root "tests\Sakura.Tests\bin\Release\Sakura.Tests.exe"
+        & $tests
+        if ($LASTEXITCODE -ne 0) { throw "tests failed (exit $LASTEXITCODE)" }
+    }
+} finally {
+    Pop-Location
 }

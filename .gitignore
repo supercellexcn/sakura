@@ -1,3 +1,4 @@
+# Python / C# 构建产物
 __pycache__/
 *.py[cod]
 .idea/
@@ -5,6 +6,13 @@ build/
 dist/
 *.egg-info/
 .venv/
+
+# C# / .NET 构建产物与本地缓存
+bin/
+obj/
+.nuget/
+.dotnet-home/
+*.user
 
 # 本地智能体数据（记忆、日志），不纳入版本库
 .workbuddy/

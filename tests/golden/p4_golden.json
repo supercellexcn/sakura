@@ -1,0 +1,656 @@
+{
+ "generator": "tools/export_p4_golden.py",
+ "parse": {
+  "html": {
+   "modern": "<!DOCTYPE html>\n<html lang=\"ja\"><head>\n<title>作品タイトル [RJ12345678] | DLsite</title>\n<meta charset=\"utf-8\">\n<script>var x = \"<dt>fake</dt>\";</script>\n</head><body>\n<h1 id=\"work_name\" class=\"c-productInfo__title\">  夏の  終わり &amp; はじまり  </h1>\n<div class=\"c-productInfo__item\"><dt class=\"c-productInfo__key\">声優</dt><dd class=\"c-productInfo__value\">\n  <a href=\"/maniax/fsr/=/voice_actor/1\">山田 花子</a>\n  <a href=\"/maniax/fsr/=/voice_actor/2\">佐藤 太郎</a>\n  <a href=\"/maniax/fsr/=/voice_actor/2\">佐藤 太郎</a>\n  <a href=\"/maniax/fsr/=/voice_actor/3\">お支払い</a>\n</dd></div>\n<div class=\"c-productInfo__item\"><dt class=\"c-productInfo__key\">年齢指定</dt><dd class=\"c-productInfo__value\">全年齢</dd></div>\n<div class=\"c-productInfo__item\"><dt class=\"c-productInfo__key\">作品形式</dt><dd class=\"c-productInfo__value\">音声作品</dd></div>\n<div class=\"c-workEdition\">\n  <a class=\"c-workEdition__item\" href=\"/maniax/work/=/product_id/RJ12345678.html\"><span class=\"c-workEdition__itemLabel\">日本語</span></a>\n  <a class=\"c-workEdition__item\" href=\"/home/work/=/product_id/RJ12345679.html\"><span class=\"c-workEdition__itemLabel\">簡体中文版</span></a>\n  <a class=\"c-workEdition__item\" href=\"/home/work/=/product_id/RJ12345680.html\"><span class=\"c-workEdition__itemLabel\">繁體中文版</span></a>\n</div>\n</body></html>\n",
+   "legacy": "<html><head><title>旧式ページ [RJ000123] | DLsite</title></head><body>\n<h1 id=\"work_name\">旧式 タイトル</h1>\n<table>\n<tr><th>CV</th><td>声優Ａ / 声優Ｂ、声優Ｃ・声優Ｄ,声優Ｅ</td></tr>\n<tr><th>年齢指定</th><td>R 18</td></tr>\n<tr><td>no key cell</td></tr>\n</table>\n<a class=\"c-workEdition__item\" href=\"/maniax/work/=/product_id/re111111.html\"><span class=\"c-workEdition__itemLabel\">繁体中文版</span></a>\n<a class=\"c-workEdition__item\" href=\"/maniax/work/=/product_id/RE222222.html\"><span class=\"c-workEdition__itemLabel\">日語</span></a>\n</body></html>\n",
+   "title_fallback": "<html><head><title>タイトル無し作品 [RJ999999] | DLsite 同人</title></head><body>\n<div class=\"c-productInfo__item\"><dt class=\"c-productInfo__key\">声优</dt><dd class=\"c-productInfo__value\">リン</dd></div>\n<div class=\"c-productInfo__item\"><dt class=\"c-productInfo__key\">年龄指定</dt><dd class=\"c-productInfo__value\">All Ages</dd></div>\n</body></html>\n",
+   "no_age": "<html><body>\n<h1 id=\"work_name\">無名</h1>\n<div class=\"c-productInfo__item\"><dt class=\"c-productInfo__key\">出演</dt><dd class=\"c-productInfo__value\">   </dd></div>\n</body></html>\n",
+   "edition_labels": "<html><body>\n<h1 id=\"work_name\">版違い</h1>\n<div class=\"c-productInfo__item\"><dt class=\"c-productInfo__key\">声優</dt><dd class=\"c-productInfo__value\">声優X</dd></div>\n<a class=\"c-workEdition__item\" href=\"/a/product_id/RJ111111.html\"><span class=\"c-workEdition__itemLabel\">简中版</span></a>\n<a class=\"c-workEdition__item\" href=\"/a/product_id/RJ222222.html\"><span class=\"c-workEdition__itemLabel\">繁體中文版</span></a>\n<a class=\"c-workEdition__item\" href=\"/a/product_id/RJ333333.html\"><span class=\"c-workEdition__itemLabel\">日本語版</span></a>\n</body></html>\n",
+   "entities": "<html><head><title>エンティティ &amp; 試験 [RJ777777] | DLsite</title></head><body>\n<h1 id=\"work_name\">A &lt;B&gt; &#x3042; &#12354; &nbsp; C</h1>\n<div class=\"c-productInfo__item\"><dt class=\"c-productInfo__key\">キャスト</dt><dd class=\"c-productInfo__value\">\n  <a href=\"/v/1\">名前 &amp; 堂</a>\n  <a href=\"/v/2\">A</a>\n  <a href=\"/v/3\">キャンペーン</a>\n</dd></div>\n<div class=\"c-productInfo__item\"><dt class=\"c-productInfo__key\">年齢指定</dt><dd class=\"c-productInfo__value\"><span>全年齢</span></dd></div>\n</body></html>\n"
+  },
+  "expected": [
+   {
+    "name": "modern",
+    "voice_actors": [
+     "山田 花子",
+     "佐藤 太郎"
+    ],
+    "all_ages": true,
+    "title": "夏の 終わり & はじまり",
+    "jp_code": "RJ12345678",
+    "cn_code": "RJ12345679",
+    "age_known": true
+   },
+   {
+    "name": "legacy",
+    "voice_actors": [
+     "声優Ａ",
+     "声優Ｂ",
+     "声優Ｃ",
+     "声優Ｄ",
+     "声優Ｅ"
+    ],
+    "all_ages": false,
+    "title": "旧式 タイトル",
+    "jp_code": "RE222222",
+    "cn_code": "RE111111",
+    "age_known": true
+   },
+   {
+    "name": "title_fallback",
+    "voice_actors": [
+     "リン"
+    ],
+    "all_ages": true,
+    "title": "タイトル無し作品",
+    "jp_code": "",
+    "cn_code": "",
+    "age_known": true
+   },
+   {
+    "name": "no_age",
+    "voice_actors": [],
+    "all_ages": false,
+    "title": "無名",
+    "jp_code": "",
+    "cn_code": "",
+    "age_known": false
+   },
+   {
+    "name": "edition_labels",
+    "voice_actors": [
+     "声優X"
+    ],
+    "all_ages": false,
+    "title": "版違い",
+    "jp_code": "RJ333333",
+    "cn_code": "RJ111111",
+    "age_known": false
+   },
+   {
+    "name": "entities",
+    "voice_actors": [
+     "名前 & 堂"
+    ],
+    "all_ages": true,
+    "title": "A <B> あ あ C",
+    "jp_code": "",
+    "cn_code": "",
+    "age_known": true
+   }
+  ]
+ },
+ "codes": {
+  "editions": [
+   {
+    "input": [],
+    "expected": [
+     "",
+     ""
+    ]
+   },
+   {
+    "input": {
+     "a": {
+      "workno": "RJ000001",
+      "lang": "JPN",
+      "label": "日本語版"
+     },
+     "b": {
+      "workno": "RJ000002",
+      "lang": "CHI_HANT",
+      "label": "繁體中文版"
+     }
+    },
+    "expected": [
+     "RJ000001",
+     "RJ000002"
+    ]
+   },
+   {
+    "input": [
+     {
+      "workno": "RJ000003",
+      "lang": "CHI_HANS",
+      "label": "简体中文版"
+     },
+     {
+      "workno": "RJ000004",
+      "lang": "CHI_HANT",
+      "label": "繁體中文版"
+     }
+    ],
+    "expected": [
+     "",
+     "RJ000003"
+    ]
+   },
+   {
+    "input": [
+     {
+      "workno": "RJ000005",
+      "lang": "OTHER",
+      "label": "繁體中文版"
+     },
+     {
+      "workno": "",
+      "lang": "JPN",
+      "label": "日本語版"
+     },
+     {
+      "workno": "RJ000006",
+      "lang": "X",
+      "label": "日本語"
+     }
+    ],
+    "expected": [
+     "RJ000006",
+     ""
+    ]
+   },
+   {
+    "input": "not-a-list",
+    "expected": [
+     "",
+     ""
+    ]
+   },
+   {
+    "input": [
+     null,
+     5,
+     {
+      "workno": null,
+      "lang": "JPN",
+      "label": "日本語版"
+     }
+    ],
+    "expected": [
+     "",
+     ""
+    ]
+   }
+  ],
+  "extract": [
+   [
+    "RJ123456",
+    "RJ123456"
+   ],
+   [
+    "folder_rj1234567_v2",
+    "RJ1234567"
+   ],
+   [
+    "RE12345678",
+    "RE12345678"
+   ],
+   [
+    "VJ123456",
+    "VJ123456"
+   ],
+   [
+    "BJ12345",
+    null
+   ],
+   [
+    "RJ123456789",
+    "RJ12345678"
+   ],
+   [
+    "nothing",
+    null
+   ],
+   [
+    "rJ000001_test",
+    "RJ000001"
+   ]
+  ],
+  "status": [
+   [
+    200,
+    null
+   ],
+   [
+    403,
+    "HTTP 403：站点拒绝了请求，可能需要更换代理节点"
+   ],
+   [
+    404,
+    "HTTP 404：作品不存在或已下架"
+   ],
+   [
+    407,
+    "HTTP 407：代理需要认证"
+   ],
+   [
+    429,
+    "HTTP 429：请求过于频繁"
+   ],
+   [
+    500,
+    "HTTP 500：站点或代理网关异常"
+   ],
+   [
+    502,
+    "HTTP 502：站点或代理网关异常"
+   ],
+   [
+    418,
+    "HTTP 418"
+   ]
+  ]
+ },
+ "build_names": [
+  {
+   "jp": "RJ000001",
+   "cn": "",
+   "voices": [
+    "山田花子"
+   ],
+   "all_ages": false,
+   "voice_sep": "-",
+   "all_ages_sep": "+",
+   "expected": "RJ000001-山田花子"
+  },
+  {
+   "jp": "RJ000001",
+   "cn": "RJ000001",
+   "voices": [
+    "山田花子"
+   ],
+   "all_ages": true,
+   "voice_sep": "-",
+   "all_ages_sep": "+",
+   "expected": "RJ000001+全年龄-山田花子"
+  },
+  {
+   "jp": "RJ000001",
+   "cn": "RJ000002",
+   "voices": [
+    "山田花子",
+    "佐藤太郎"
+   ],
+   "all_ages": true,
+   "voice_sep": "-",
+   "all_ages_sep": "+",
+   "expected": "RJ000001+中文+RJ000002+全年龄-山田花子-佐藤太郎"
+  },
+  {
+   "jp": "RJ000001",
+   "cn": "RJ000002",
+   "voices": [
+    "A/B",
+    "A:B",
+    "A/B"
+   ],
+   "all_ages": false,
+   "voice_sep": " - ",
+   "all_ages_sep": "_",
+   "expected": "RJ000001+中文+RJ000002 - A_B"
+  },
+  {
+   "jp": "RJ000001",
+   "cn": "",
+   "voices": [],
+   "all_ages": true,
+   "voice_sep": "-",
+   "all_ages_sep": "+",
+   "expected": null
+  },
+  {
+   "jp": "RJ000001",
+   "cn": "",
+   "voices": [
+    "...",
+    "??"
+   ],
+   "all_ages": false,
+   "voice_sep": "-",
+   "all_ages_sep": "+",
+   "expected": "RJ000001-__"
+  },
+  {
+   "jp": "RJ000001",
+   "cn": "",
+   "voices": [
+    "声優A"
+   ],
+   "all_ages": false,
+   "voice_sep": "・",
+   "all_ages_sep": "+",
+   "expected": "RJ000001・声優A"
+  },
+  {
+   "jp": "RE12345678",
+   "cn": "RJ99999999",
+   "voices": [
+    "CV1",
+    "CV2"
+   ],
+   "all_ages": true,
+   "voice_sep": "_",
+   "all_ages_sep": "（",
+   "expected": "RE12345678+中文+RJ99999999（全年龄_CV1_CV2"
+  }
+ ],
+ "work_folder": {
+  "scenarios": [
+   {
+    "name": "single_dir_rename",
+    "entries": {
+     "old/": null
+    },
+    "title": "New Title",
+    "status": "done",
+    "target": "New Title",
+    "detail": "由「old」改名",
+    "ok": true,
+    "tree": [
+     "New Title/"
+    ]
+   },
+   {
+    "name": "already_titled",
+    "entries": {
+     "Title/": null
+    },
+    "title": "Title",
+    "status": "kept",
+    "target": "Title",
+    "detail": "已是标题文件夹",
+    "ok": true,
+    "tree": [
+     "Title/"
+    ]
+   },
+   {
+    "name": "single_file_same_name",
+    "entries": {
+     "Title": "x"
+    },
+    "title": "Title",
+    "status": "kept",
+    "target": "Title",
+    "detail": "已是标题文件夹",
+    "ok": true,
+    "tree": [
+     "Title"
+    ]
+   },
+   {
+    "name": "gather_mixed",
+    "entries": {
+     "d1/": null,
+     "a.txt": "a",
+     "b.txt": "b"
+    },
+    "title": "My Title",
+    "status": "done",
+    "target": "My Title",
+    "detail": "新建并移入 3 项",
+    "ok": true,
+    "tree": [
+     "My Title/",
+     "My Title/a.txt",
+     "My Title/b.txt",
+     "My Title/d1/"
+    ]
+   },
+   {
+    "name": "gather_empty",
+    "entries": {},
+    "title": "Empty Title",
+    "status": "done",
+    "target": "Empty Title",
+    "detail": "新建空标题文件夹",
+    "ok": true,
+    "tree": [
+     "Empty Title/"
+    ]
+   },
+   {
+    "name": "target_exists",
+    "entries": {
+     "old/": null,
+     "Title/": null
+    },
+    "title": "Title",
+    "status": "done",
+    "target": "Title",
+    "detail": "新建并移入 2 项",
+    "ok": true,
+    "tree": [
+     "Title/",
+     "Title/old/",
+     "Title/Title/"
+    ]
+   },
+   {
+    "name": "title_exists_as_file",
+    "entries": {
+     "old/": null,
+     "Title": "f"
+    },
+    "title": "Title",
+    "status": "done",
+    "target": "Title",
+    "detail": "新建并移入 2 项",
+    "ok": true,
+    "tree": [
+     "Title/",
+     "Title/old/",
+     "Title/Title"
+    ]
+   },
+   {
+    "name": "case_only_rename",
+    "entries": {
+     "title/": null
+    },
+    "title": "Title",
+    "status": "done",
+    "target": "Title",
+    "detail": "由「title」改名",
+    "ok": true,
+    "tree": [
+     "Title/"
+    ]
+   },
+   {
+    "name": "invalid_chars",
+    "entries": {
+     "x/": null
+    },
+    "title": "A/B:C?*D",
+    "status": "done",
+    "target": "A／B：C？＊D",
+    "detail": "由「x」改名",
+    "ok": true,
+    "tree": [
+     "A／B：C？＊D/"
+    ]
+   },
+   {
+    "name": "temp_collision",
+    "entries": {
+     ".__sakura_tmp__/": null,
+     "x.txt": "x"
+    },
+    "title": "Gather",
+    "status": "done",
+    "target": "Gather",
+    "detail": "新建并移入 2 项",
+    "ok": true,
+    "tree": [
+     "Gather/",
+     "Gather/.__sakura_tmp__/",
+     "Gather/x.txt"
+    ]
+   },
+   {
+    "name": "empty_title",
+    "entries": {
+     "x/": null
+    },
+    "title": "   ",
+    "status": "failed",
+    "target": "",
+    "detail": "标题为空，无法生成文件夹名",
+    "ok": false,
+    "tree": [
+     "x/"
+    ]
+   },
+   {
+    "name": "long_title",
+    "entries": {
+     "x/": null
+    },
+    "title": "長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長",
+    "status": "done",
+    "target": "長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長",
+    "detail": "由「x」改名",
+    "ok": true,
+    "tree": [
+     "長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長/"
+    ]
+   },
+   {
+    "name": "title_dots",
+    "entries": {
+     "x/": null
+    },
+    "title": "  .Title.  ",
+    "status": "done",
+    "target": "Title",
+    "detail": "由「x」改名",
+    "ok": true,
+    "tree": [
+     "Title/"
+    ]
+   }
+  ],
+  "resolve_target": [
+   {
+    "existing": [],
+    "target": "Name",
+    "duplicated": false
+   },
+   {
+    "existing": [
+     "Name"
+    ],
+    "target": "Name+已存在同名作品",
+    "duplicated": true
+   },
+   {
+    "existing": [
+     "Name",
+     "Name+已存在同名作品"
+    ],
+    "target": "Name+已存在同名作品(1)",
+    "duplicated": true
+   },
+   {
+    "existing": [
+     "Name",
+     "Name+已存在同名作品",
+     "Name+已存在同名作品(1)"
+    ],
+    "target": "Name+已存在同名作品(2)",
+    "duplicated": true
+   }
+  ]
+ },
+ "naming": {
+  "split": [
+   [
+    "RJ01234567.zip",
+    "RJ01234567",
+    ".zip"
+   ],
+   [
+    "archive.part1.rar",
+    "archive",
+    ".part1.rar"
+   ],
+   [
+    "archive.part12.7z",
+    "archive",
+    ".part12.7z"
+   ],
+   [
+    "x.r00",
+    "x",
+    ".r00"
+   ],
+   [
+    "x.r001",
+    "x",
+    ".r001"
+   ],
+   [
+    "a.7z.001",
+    "a",
+    ".7z.001"
+   ],
+   [
+    "noext",
+    "noext",
+    ""
+   ],
+   [
+    ".hidden",
+    ".hidden",
+    ""
+   ],
+   [
+    "a.b.c",
+    "a.b",
+    ".c"
+   ]
+  ],
+  "valid": [
+   [
+    "通常のタイトル",
+    "通常のタイトル"
+   ],
+   [
+    "A/B:C?*D",
+    "A／B：C？＊D"
+   ],
+   [
+    "  前後 空白. ",
+    "前後 空白"
+   ],
+   [
+    "CON",
+    "_CON"
+   ],
+   [
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   ],
+   [
+    "タブ\tと改行\n",
+    "タブ と改行"
+   ]
+  ]
+ },
+ "constants": {
+  "test_rj": "RJ01755831",
+  "api_url": "https://www.dlsite.com/maniax/api/=/product.json?workno={rj}",
+  "page_url": "https://www.dlsite.com/{section}/work/=/product_id/{rj}.html",
+  "sections": [
+   "maniax",
+   "home"
+  ],
+  "headers": {
+   "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36",
+   "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+   "Accept-Language": "ja-JP,ja;q=0.9,en-US;q=0.8,en;q=0.7",
+   "Referer": "https://www.dlsite.com/"
+  }
+ }
+}

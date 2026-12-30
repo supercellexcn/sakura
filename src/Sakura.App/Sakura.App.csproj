@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>Sakura.App</RootNamespace>
+    <AssemblyName>sakura</AssemblyName>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>..\..\assets\sakura.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Sakura.Core\Sakura.Core.csproj" />
+    <ProjectReference Include="..\Sakura.Platform\Sakura.Platform.csproj" />
+    <Resource Include="..\..\assets\sakura.png" Link="Assets\sakura.png" />
+    <Resource Include="..\..\assets\sakura.ico" Link="Assets\sakura.ico" />
+  </ItemGroup>
+</Project>

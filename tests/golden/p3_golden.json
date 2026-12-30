@@ -1,0 +1,1846 @@
+{
+ "generator": "tools/export_p3_golden.py",
+ "tree": "D:\\python-app\\tests\\golden\\p3tree",
+ "thresholds": {
+  "ssim_mean": 0.99,
+  "ssim_min": 0.85,
+  "local_pixel": 10,
+  "local_min_area": 80
+ },
+ "two_folder": {
+  "groups": [
+   {
+    "images": [
+     {
+      "path": "A/grad_sunset.png",
+      "width": 640,
+      "height": 480,
+      "filesize": 50902,
+      "mtime_nonzero": true
+     },
+     {
+      "path": "B/grad_sunset.png",
+      "width": 640,
+      "height": 480,
+      "filesize": 50902,
+      "mtime_nonzero": true
+     },
+     {
+      "path": "A/gray_400.png",
+      "width": 640,
+      "height": 480,
+      "filesize": 42467,
+      "mtime_nonzero": true
+     },
+     {
+      "path": "A/grad_sunset_q90.jpg",
+      "width": 640,
+      "height": 480,
+      "filesize": 40677,
+      "mtime_nonzero": true
+     }
+    ],
+    "keep": 0,
+    "mean_ssim": 0.998041184,
+    "min_ssim": 0.98932458,
+    "max_area": 7,
+    "diagnostics": [
+     {
+      "left": "A/grad_sunset.png",
+      "right": "A/grad_sunset_q90.jpg",
+      "mean_pass": true,
+      "min_pass": true,
+      "area_pass": true
+     },
+     {
+      "left": "A/grad_sunset.png",
+      "right": "B/grad_sunset.png",
+      "mean_pass": true,
+      "min_pass": true,
+      "area_pass": true
+     },
+     {
+      "left": "A/grad_sunset_q90.jpg",
+      "right": "A/gray_400.png",
+      "mean_pass": true,
+      "min_pass": true,
+      "area_pass": true
+     },
+     {
+      "left": "A/grad_sunset_q90.jpg",
+      "right": "B/grad_sunset.png",
+      "mean_pass": true,
+      "min_pass": true,
+      "area_pass": true
+     }
+    ]
+   },
+   {
+    "images": [
+     {
+      "path": "A/sub/photo_like_800.png",
+      "width": 800,
+      "height": 533,
+      "filesize": 209090,
+      "mtime_nonzero": true
+     },
+     {
+      "path": "A/photo_like_1200.jpg",
+      "width": 1200,
+      "height": 800,
+      "filesize": 68740,
+      "mtime_nonzero": true
+     },
+     {
+      "path": "B/photo_like_1200_q70.jpg",
+      "width": 1200,
+      "height": 800,
+      "filesize": 40686,
+      "mtime_nonzero": true
+     }
+    ],
+    "keep": 0,
+    "mean_ssim": 0.998299853,
+    "min_ssim": 0.986664547,
+    "max_area": 0,
+    "diagnostics": [
+     {
+      "left": "A/photo_like_1200.jpg",
+      "right": "A/sub/photo_like_800.png",
+      "mean_pass": true,
+      "min_pass": true,
+      "area_pass": true
+     },
+     {
+      "left": "A/photo_like_1200.jpg",
+      "right": "B/photo_like_1200_q70.jpg",
+      "mean_pass": true,
+      "min_pass": true,
+      "area_pass": true
+     },
+     {
+      "left": "A/sub/photo_like_800.png",
+      "right": "B/photo_like_1200_q70.jpg",
+      "mean_pass": true,
+      "min_pass": true,
+      "area_pass": true
+     }
+    ]
+   },
+   {
+    "images": [
+     {
+      "path": "A/square_500.png",
+      "width": 500,
+      "height": 500,
+      "filesize": 28598,
+      "mtime_nonzero": true
+     },
+     {
+      "path": "B/square_500.webp",
+      "width": 500,
+      "height": 500,
+      "filesize": 24106,
+      "mtime_nonzero": true
+     }
+    ],
+    "keep": 0,
+    "mean_ssim": 0.994782932,
+    "min_ssim": 0.919332047,
+    "max_area": 5,
+    "diagnostics": [
+     {
+      "left": "A/square_500.png",
+      "right": "B/square_500.webp",
+      "mean_pass": true,
+      "min_pass": true,
+      "area_pass": true
+     }
+    ]
+   }
+  ],
+  "folder_stats": [
+   {
+    "path": "A",
+    "label": "主文件夹 · a",
+    "total": 10,
+    "duplicated": 6
+   },
+   {
+    "path": "B",
+    "label": "对比文件夹 · b",
+    "total": 9,
+    "duplicated": 3
+   }
+  ],
+  "folder_summary": "主文件夹「a」共 10 张图片 / 6 张存在于另一文件夹（60%）；对比文件夹「b」共 9 张图片 / 3 张存在于另一文件夹（33%）。 → 两边各有独立内容，不构成明显子集关系，建议逐组核对后再合并。",
+  "folder_scope": "roots",
+  "folder_duplicates": {
+   "A": [
+    "A/grad_sunset.png",
+    "A/grad_sunset_q90.jpg",
+    "A/gray_400.png",
+    "A/photo_like_1200.jpg",
+    "A/square_500.png",
+    "A/sub/photo_like_800.png"
+   ],
+   "B": [
+    "B/grad_sunset.png",
+    "B/photo_like_1200_q70.jpg",
+    "B/square_500.webp"
+   ]
+  },
+  "path_to_stat": {
+   "A/grad_sunset.png": {
+    "path": "A",
+    "label": "主文件夹 · a"
+   },
+   "A/grad_sunset_q90.jpg": {
+    "path": "A",
+    "label": "主文件夹 · a"
+   },
+   "A/gray_400.png": {
+    "path": "A",
+    "label": "主文件夹 · a"
+   },
+   "A/noise_a.png": {
+    "path": "A",
+    "label": "主文件夹 · a"
+   },
+   "A/photo_like_1200.jpg": {
+    "path": "A",
+    "label": "主文件夹 · a"
+   },
+   "A/square_500.png": {
+    "path": "A",
+    "label": "主文件夹 · a"
+   },
+   "A/sub/grad_sunset_480.png": {
+    "path": "A",
+    "label": "主文件夹 · a"
+   },
+   "A/sub/noise_changed.png": {
+    "path": "A",
+    "label": "主文件夹 · a"
+   },
+   "A/sub/photo_like_800.png": {
+    "path": "A",
+    "label": "主文件夹 · a"
+   },
+   "A/sub/small_200.jpg": {
+    "path": "A",
+    "label": "主文件夹 · a"
+   },
+   "B/deep/grad_sunset_bright_q90.jpg": {
+    "path": "B",
+    "label": "对比文件夹 · b"
+   },
+   "B/deep/grad_sunset_q60.jpg": {
+    "path": "B",
+    "label": "对比文件夹 · b"
+   },
+   "B/deep/rgba_320.png": {
+    "path": "B",
+    "label": "对比文件夹 · b"
+   },
+   "B/deep/tiny_16.png": {
+    "path": "B",
+    "label": "对比文件夹 · b"
+   },
+   "B/grad_sunset.png": {
+    "path": "B",
+    "label": "对比文件夹 · b"
+   },
+   "B/gray_400.jpg": {
+    "path": "B",
+    "label": "对比文件夹 · b"
+   },
+   "B/noise_a_q95.jpg": {
+    "path": "B",
+    "label": "对比文件夹 · b"
+   },
+   "B/photo_like_1200_q70.jpg": {
+    "path": "B",
+    "label": "对比文件夹 · b"
+   },
+   "B/square_500.webp": {
+    "path": "B",
+    "label": "对比文件夹 · b"
+   }
+  },
+  "roots": [
+   "A",
+   "B"
+  ],
+  "total_files": 19,
+  "cache_hits": 0,
+  "computed": 19,
+  "candidate_pairs": 33,
+  "filtered_pairs": 26,
+  "confirmed_pairs": 8,
+  "warning_total": 0,
+  "error": "",
+  "cancelled": false
+ },
+ "single_folder": {
+  "groups": [
+   {
+    "images": [
+     {
+      "path": "A/grad_sunset.png",
+      "width": 640,
+      "height": 480,
+      "filesize": 50902,
+      "mtime_nonzero": true
+     },
+     {
+      "path": "A/gray_400.png",
+      "width": 640,
+      "height": 480,
+      "filesize": 42467,
+      "mtime_nonzero": true
+     },
+     {
+      "path": "A/grad_sunset_q90.jpg",
+      "width": 640,
+      "height": 480,
+      "filesize": 40677,
+      "mtime_nonzero": true
+     }
+    ],
+    "keep": 0,
+    "mean_ssim": 0.997388245,
+    "min_ssim": 0.98932458,
+    "max_area": 7,
+    "diagnostics": [
+     {
+      "left": "A/grad_sunset.png",
+      "right": "A/grad_sunset_q90.jpg",
+      "mean_pass": true,
+      "min_pass": true,
+      "area_pass": true
+     },
+     {
+      "left": "A/grad_sunset_q90.jpg",
+      "right": "A/gray_400.png",
+      "mean_pass": true,
+      "min_pass": true,
+      "area_pass": true
+     }
+    ]
+   },
+   {
+    "images": [
+     {
+      "path": "A/sub/photo_like_800.png",
+      "width": 800,
+      "height": 533,
+      "filesize": 209090,
+      "mtime_nonzero": true
+     },
+     {
+      "path": "A/photo_like_1200.jpg",
+      "width": 1200,
+      "height": 800,
+      "filesize": 68740,
+      "mtime_nonzero": true
+     }
+    ],
+    "keep": 0,
+    "mean_ssim": 0.998985039,
+    "min_ssim": 0.991955207,
+    "max_area": 0,
+    "diagnostics": [
+     {
+      "left": "A/photo_like_1200.jpg",
+      "right": "A/sub/photo_like_800.png",
+      "mean_pass": true,
+      "min_pass": true,
+      "area_pass": true
+     }
+    ]
+   }
+  ],
+  "folder_stats": [
+   {
+    "path": "A",
+    "label": "根目录",
+    "total": 6,
+    "duplicated": 1
+   },
+   {
+    "path": "A/sub",
+    "label": "sub",
+    "total": 4,
+    "duplicated": 1
+   }
+  ],
+  "folder_summary": "「根目录」共 6 张 / 1 张存在于其它目录（17%）；「sub」共 4 张 / 1 张存在于其它目录（25%）。 → 「sub」被包含比例最高（25%），合并时优先保留其它目录。",
+  "folder_scope": "subdirs",
+  "folder_duplicates": {
+   "A": [
+    "A/photo_like_1200.jpg"
+   ],
+   "A/sub": [
+    "A/sub/photo_like_800.png"
+   ]
+  },
+  "path_to_stat": {
+   "A/grad_sunset.png": {
+    "path": "A",
+    "label": "根目录"
+   },
+   "A/grad_sunset_q90.jpg": {
+    "path": "A",
+    "label": "根目录"
+   },
+   "A/gray_400.png": {
+    "path": "A",
+    "label": "根目录"
+   },
+   "A/noise_a.png": {
+    "path": "A",
+    "label": "根目录"
+   },
+   "A/photo_like_1200.jpg": {
+    "path": "A",
+    "label": "根目录"
+   },
+   "A/square_500.png": {
+    "path": "A",
+    "label": "根目录"
+   },
+   "A/sub/grad_sunset_480.png": {
+    "path": "A/sub",
+    "label": "sub"
+   },
+   "A/sub/noise_changed.png": {
+    "path": "A/sub",
+    "label": "sub"
+   },
+   "A/sub/photo_like_800.png": {
+    "path": "A/sub",
+    "label": "sub"
+   },
+   "A/sub/small_200.jpg": {
+    "path": "A/sub",
+    "label": "sub"
+   }
+  },
+  "roots": [
+   "A"
+  ],
+  "total_files": 10,
+  "cache_hits": 0,
+  "computed": 10,
+  "candidate_pairs": 7,
+  "filtered_pairs": 5,
+  "confirmed_pairs": 3,
+  "warning_total": 0,
+  "error": "",
+  "cancelled": false
+ },
+ "report_two": {
+  "rows": [
+   {
+    "group": 1,
+    "role": "保留",
+    "path": "A/grad_sunset.png",
+    "resolution": "640×480",
+    "width": 640,
+    "height": 480,
+    "size_bytes": 50902,
+    "size": "49.7 KB",
+    "modified": "2026-12-30 17:39:03",
+    "mean_ssim": "0.998041",
+    "min_ssim": "0.989325",
+    "max_diff_area": 7,
+    "keep_path": "A/grad_sunset.png"
+   },
+   {
+    "group": 1,
+    "role": "重复",
+    "path": "B/grad_sunset.png",
+    "resolution": "640×480",
+    "width": 640,
+    "height": 480,
+    "size_bytes": 50902,
+    "size": "49.7 KB",
+    "modified": "2026-12-30 17:39:03",
+    "mean_ssim": "0.998041",
+    "min_ssim": "0.989325",
+    "max_diff_area": 7,
+    "keep_path": "A/grad_sunset.png"
+   },
+   {
+    "group": 1,
+    "role": "重复",
+    "path": "A/gray_400.png",
+    "resolution": "640×480",
+    "width": 640,
+    "height": 480,
+    "size_bytes": 42467,
+    "size": "41.5 KB",
+    "modified": "2026-12-30 17:39:03",
+    "mean_ssim": "0.998041",
+    "min_ssim": "0.989325",
+    "max_diff_area": 7,
+    "keep_path": "A/grad_sunset.png"
+   },
+   {
+    "group": 1,
+    "role": "重复",
+    "path": "A/grad_sunset_q90.jpg",
+    "resolution": "640×480",
+    "width": 640,
+    "height": 480,
+    "size_bytes": 40677,
+    "size": "39.7 KB",
+    "modified": "2026-12-30 17:39:03",
+    "mean_ssim": "0.998041",
+    "min_ssim": "0.989325",
+    "max_diff_area": 7,
+    "keep_path": "A/grad_sunset.png"
+   },
+   {
+    "group": 2,
+    "role": "保留",
+    "path": "A/sub/photo_like_800.png",
+    "resolution": "800×533",
+    "width": 800,
+    "height": 533,
+    "size_bytes": 209090,
+    "size": "204.2 KB",
+    "modified": "2026-12-30 17:39:03",
+    "mean_ssim": "0.998300",
+    "min_ssim": "0.986665",
+    "max_diff_area": 0,
+    "keep_path": "A/sub/photo_like_800.png"
+   },
+   {
+    "group": 2,
+    "role": "重复",
+    "path": "A/photo_like_1200.jpg",
+    "resolution": "1200×800",
+    "width": 1200,
+    "height": 800,
+    "size_bytes": 68740,
+    "size": "67.1 KB",
+    "modified": "2026-12-30 17:39:03",
+    "mean_ssim": "0.998300",
+    "min_ssim": "0.986665",
+    "max_diff_area": 0,
+    "keep_path": "A/sub/photo_like_800.png"
+   },
+   {
+    "group": 2,
+    "role": "重复",
+    "path": "B/photo_like_1200_q70.jpg",
+    "resolution": "1200×800",
+    "width": 1200,
+    "height": 800,
+    "size_bytes": 40686,
+    "size": "39.7 KB",
+    "modified": "2026-12-30 17:39:03",
+    "mean_ssim": "0.998300",
+    "min_ssim": "0.986665",
+    "max_diff_area": 0,
+    "keep_path": "A/sub/photo_like_800.png"
+   },
+   {
+    "group": 3,
+    "role": "保留",
+    "path": "A/square_500.png",
+    "resolution": "500×500",
+    "width": 500,
+    "height": 500,
+    "size_bytes": 28598,
+    "size": "27.9 KB",
+    "modified": "2026-12-30 17:39:03",
+    "mean_ssim": "0.994783",
+    "min_ssim": "0.919332",
+    "max_diff_area": 5,
+    "keep_path": "A/square_500.png"
+   },
+   {
+    "group": 3,
+    "role": "重复",
+    "path": "B/square_500.webp",
+    "resolution": "500×500",
+    "width": 500,
+    "height": 500,
+    "size_bytes": 24106,
+    "size": "23.5 KB",
+    "modified": "2026-12-30 17:39:03",
+    "mean_ssim": "0.994783",
+    "min_ssim": "0.919332",
+    "max_diff_area": 5,
+    "keep_path": "A/square_500.png"
+   }
+  ],
+  "csv_text": "group,role,path,resolution,width,height,size_bytes,size,modified,mean_ssim,min_ssim,max_diff_area,keep_path\n1,保留,D:\\python-app\\tests\\golden\\p3tree\\A\\grad_sunset.png,640×480,640,480,50902,49.7 KB,2026-12-30 17:39:03,0.998041,0.989325,7,D:\\python-app\\tests\\golden\\p3tree\\A\\grad_sunset.png\n1,重复,D:\\python-app\\tests\\golden\\p3tree\\B\\grad_sunset.png,640×480,640,480,50902,49.7 KB,2026-12-30 17:39:03,0.998041,0.989325,7,D:\\python-app\\tests\\golden\\p3tree\\A\\grad_sunset.png\n1,重复,D:\\python-app\\tests\\golden\\p3tree\\A\\gray_400.png,640×480,640,480,42467,41.5 KB,2026-12-30 17:39:03,0.998041,0.989325,7,D:\\python-app\\tests\\golden\\p3tree\\A\\grad_sunset.png\n1,重复,D:\\python-app\\tests\\golden\\p3tree\\A\\grad_sunset_q90.jpg,640×480,640,480,40677,39.7 KB,2026-12-30 17:39:03,0.998041,0.989325,7,D:\\python-app\\tests\\golden\\p3tree\\A\\grad_sunset.png\n2,保留,D:\\python-app\\tests\\golden\\p3tree\\A\\sub\\photo_like_800.png,800×533,800,533,209090,204.2 KB,2026-12-30 17:39:03,0.998300,0.986665,0,D:\\python-app\\tests\\golden\\p3tree\\A\\sub\\photo_like_800.png\n2,重复,D:\\python-app\\tests\\golden\\p3tree\\A\\photo_like_1200.jpg,1200×800,1200,800,68740,67.1 KB,2026-12-30 17:39:03,0.998300,0.986665,0,D:\\python-app\\tests\\golden\\p3tree\\A\\sub\\photo_like_800.png\n2,重复,D:\\python-app\\tests\\golden\\p3tree\\B\\photo_like_1200_q70.jpg,1200×800,1200,800,40686,39.7 KB,2026-12-30 17:39:03,0.998300,0.986665,0,D:\\python-app\\tests\\golden\\p3tree\\A\\sub\\photo_like_800.png\n3,保留,D:\\python-app\\tests\\golden\\p3tree\\A\\square_500.png,500×500,500,500,28598,27.9 KB,2026-12-30 17:39:03,0.994783,0.919332,5,D:\\python-app\\tests\\golden\\p3tree\\A\\square_500.png\n3,重复,D:\\python-app\\tests\\golden\\p3tree\\B\\square_500.webp,500×500,500,500,24106,23.5 KB,2026-12-30 17:39:03,0.994783,0.919332,5,D:\\python-app\\tests\\golden\\p3tree\\A\\square_500.png\n",
+  "json_items": {
+   "groups": 3,
+   "items": [
+    {
+     "group": 1,
+     "role": "保留",
+     "path": "D:\\python-app\\tests\\golden\\p3tree\\A\\grad_sunset.png",
+     "resolution": "640×480",
+     "width": 640,
+     "height": 480,
+     "size_bytes": 50902,
+     "size": "49.7 KB",
+     "modified": "2026-12-30 17:39:03",
+     "mean_ssim": "0.998041",
+     "min_ssim": "0.989325",
+     "max_diff_area": 7,
+     "keep_path": "D:\\python-app\\tests\\golden\\p3tree\\A\\grad_sunset.png"
+    },
+    {
+     "group": 1,
+     "role": "重复",
+     "path": "D:\\python-app\\tests\\golden\\p3tree\\B\\grad_sunset.png",
+     "resolution": "640×480",
+     "width": 640,
+     "height": 480,
+     "size_bytes": 50902,
+     "size": "49.7 KB",
+     "modified": "2026-12-30 17:39:03",
+     "mean_ssim": "0.998041",
+     "min_ssim": "0.989325",
+     "max_diff_area": 7,
+     "keep_path": "D:\\python-app\\tests\\golden\\p3tree\\A\\grad_sunset.png"
+    },
+    {
+     "group": 1,
+     "role": "重复",
+     "path": "D:\\python-app\\tests\\golden\\p3tree\\A\\gray_400.png",
+     "resolution": "640×480",
+     "width": 640,
+     "height": 480,
+     "size_bytes": 42467,
+     "size": "41.5 KB",
+     "modified": "2026-12-30 17:39:03",
+     "mean_ssim": "0.998041",
+     "min_ssim": "0.989325",
+     "max_diff_area": 7,
+     "keep_path": "D:\\python-app\\tests\\golden\\p3tree\\A\\grad_sunset.png"
+    },
+    {
+     "group": 1,
+     "role": "重复",
+     "path": "D:\\python-app\\tests\\golden\\p3tree\\A\\grad_sunset_q90.jpg",
+     "resolution": "640×480",
+     "width": 640,
+     "height": 480,
+     "size_bytes": 40677,
+     "size": "39.7 KB",
+     "modified": "2026-12-30 17:39:03",
+     "mean_ssim": "0.998041",
+     "min_ssim": "0.989325",
+     "max_diff_area": 7,
+     "keep_path": "D:\\python-app\\tests\\golden\\p3tree\\A\\grad_sunset.png"
+    },
+    {
+     "group": 2,
+     "role": "保留",
+     "path": "D:\\python-app\\tests\\golden\\p3tree\\A\\sub\\photo_like_800.png",
+     "resolution": "800×533",
+     "width": 800,
+     "height": 533,
+     "size_bytes": 209090,
+     "size": "204.2 KB",
+     "modified": "2026-12-30 17:39:03",
+     "mean_ssim": "0.998300",
+     "min_ssim": "0.986665",
+     "max_diff_area": 0,
+     "keep_path": "D:\\python-app\\tests\\golden\\p3tree\\A\\sub\\photo_like_800.png"
+    },
+    {
+     "group": 2,
+     "role": "重复",
+     "path": "D:\\python-app\\tests\\golden\\p3tree\\A\\photo_like_1200.jpg",
+     "resolution": "1200×800",
+     "width": 1200,
+     "height": 800,
+     "size_bytes": 68740,
+     "size": "67.1 KB",
+     "modified": "2026-12-30 17:39:03",
+     "mean_ssim": "0.998300",
+     "min_ssim": "0.986665",
+     "max_diff_area": 0,
+     "keep_path": "D:\\python-app\\tests\\golden\\p3tree\\A\\sub\\photo_like_800.png"
+    },
+    {
+     "group": 2,
+     "role": "重复",
+     "path": "D:\\python-app\\tests\\golden\\p3tree\\B\\photo_like_1200_q70.jpg",
+     "resolution": "1200×800",
+     "width": 1200,
+     "height": 800,
+     "size_bytes": 40686,
+     "size": "39.7 KB",
+     "modified": "2026-12-30 17:39:03",
+     "mean_ssim": "0.998300",
+     "min_ssim": "0.986665",
+     "max_diff_area": 0,
+     "keep_path": "D:\\python-app\\tests\\golden\\p3tree\\A\\sub\\photo_like_800.png"
+    },
+    {
+     "group": 3,
+     "role": "保留",
+     "path": "D:\\python-app\\tests\\golden\\p3tree\\A\\square_500.png",
+     "resolution": "500×500",
+     "width": 500,
+     "height": 500,
+     "size_bytes": 28598,
+     "size": "27.9 KB",
+     "modified": "2026-12-30 17:39:03",
+     "mean_ssim": "0.994783",
+     "min_ssim": "0.919332",
+     "max_diff_area": 5,
+     "keep_path": "D:\\python-app\\tests\\golden\\p3tree\\A\\square_500.png"
+    },
+    {
+     "group": 3,
+     "role": "重复",
+     "path": "D:\\python-app\\tests\\golden\\p3tree\\B\\square_500.webp",
+     "resolution": "500×500",
+     "width": 500,
+     "height": 500,
+     "size_bytes": 24106,
+     "size": "23.5 KB",
+     "modified": "2026-12-30 17:39:03",
+     "mean_ssim": "0.994783",
+     "min_ssim": "0.919332",
+     "max_diff_area": 5,
+     "keep_path": "D:\\python-app\\tests\\golden\\p3tree\\A\\square_500.png"
+    }
+   ]
+  }
+ },
+ "cache": {
+  "lru_save": {
+   "hit_phash": "0000000000000003",
+   "before_trim_count": 3,
+   "save_ok": true,
+   "saved_text": "{\"version\":1,\"entries\":{\"k1\":{\"phash\":\"0000000000000003\",\"dhash\":\"fedcba9876543210\",\"whash\":\"0011223344556677\",\"colorhash\":\"8899aabbccddeef\",\"width\":300,\"height\":150,\"filesize\":3000},\"k3\":{\"phash\":\"0000000000000004\",\"dhash\":\"fedcba9876543210\",\"whash\":\"0011223344556677\",\"colorhash\":\"8899aabbccddeef\",\"width\":400,\"height\":200,\"filesize\":4000}}}",
+   "reloaded_keys": [
+    "k1",
+    "k3"
+   ]
+  },
+  "legacy": {
+   "keys": [
+    "kA",
+    "kC"
+   ]
+  },
+  "version_mismatch": {
+   "keys": []
+  },
+  "broken": {
+   "keys": []
+  },
+  "clear": {
+   "ok": true,
+   "exists_after": false,
+   "count": 0
+  }
+ },
+ "cache_keys": [
+  {
+   "path": "A/grad_sunset.png",
+   "size": 50902,
+   "mtime_repr": "1798623543.377365",
+   "key": "D:\\python-app\\tests\\golden\\p3tree\\A\\grad_sunset.png_50902_1798623543.377365"
+  },
+  {
+   "path": "B/noise_a_q95.jpg",
+   "size": 77350,
+   "mtime_repr": "1798623543.4113574",
+   "key": "D:\\python-app\\tests\\golden\\p3tree\\B\\noise_a_q95.jpg_77350_1798623543.4113574"
+  },
+  {
+   "path": "A/sub/small_200.jpg",
+   "size": 9646,
+   "mtime_repr": "1798623543.4006286",
+   "key": "D:\\python-app\\tests\\golden\\p3tree\\A\\sub\\small_200.jpg_9646_1798623543.4006286"
+  }
+ ],
+ "meta": {
+  "names": [
+   "grad_sunset.png",
+   "grad_sunset_480.png",
+   "grad_sunset_480_q80.jpg",
+   "grad_sunset_bright_q90.jpg",
+   "grad_sunset_q60.jpg",
+   "grad_sunset_q90.jpg",
+   "gray_400.jpg",
+   "gray_400.png",
+   "noise_a.png",
+   "noise_a_q95.jpg",
+   "noise_changed.png",
+   "photo_like_1200.jpg",
+   "photo_like_1200_q70.jpg",
+   "photo_like_800.png",
+   "photo_like_800_q85.jpg",
+   "rgba_320.png",
+   "small_200.jpg",
+   "small_50.png",
+   "square_500.bmp",
+   "square_500.png",
+   "square_500.tiff",
+   "square_500.webp",
+   "square_500_lossless.webp",
+   "tall_300x900.png",
+   "tiny_16.png",
+   "wide_900x300.jpg"
+  ],
+  "metas": {
+   "grad_sunset.png": {
+    "meta": {
+     "phash": "a21f56377c394a29",
+     "dhash": "66eddbb666cddbb6",
+     "whash": "000001071f7fffff",
+     "colorhash": "00000000000",
+     "width": 640,
+     "height": 480,
+     "filesize": 50902
+    }
+   },
+   "grad_sunset_480.png": {
+    "meta": {
+     "phash": "a21f56377c394a29",
+     "dhash": "66eddbb666cddbb6",
+     "whash": "000001071f7fffff",
+     "colorhash": "00000000000",
+     "width": 480,
+     "height": 360,
+     "filesize": 76652
+    }
+   },
+   "grad_sunset_480_q80.jpg": {
+    "meta": {
+     "phash": "a21f56377c394a29",
+     "dhash": "66eddbb666cddbb6",
+     "whash": "000001071f7fffff",
+     "colorhash": "01000000000",
+     "width": 480,
+     "height": 360,
+     "filesize": 18882
+    }
+   },
+   "grad_sunset_bright_q90.jpg": {
+    "meta": {
+     "phash": "a21f56367cb94a29",
+     "dhash": "66eddbb666cddbb6",
+     "whash": "000001071f7fffff",
+     "colorhash": "01000000000",
+     "width": 640,
+     "height": 480,
+     "filesize": 41555
+    }
+   },
+   "grad_sunset_q60.jpg": {
+    "meta": {
+     "phash": "a21f56377c394a29",
+     "dhash": "66eddbb666cddbb6",
+     "whash": "000001071f7fffff",
+     "colorhash": "01000000000",
+     "width": 640,
+     "height": 480,
+     "filesize": 21009
+    }
+   },
+   "grad_sunset_q90.jpg": {
+    "meta": {
+     "phash": "a21f56377c394a29",
+     "dhash": "66eddbb666cddbb6",
+     "whash": "000001071f7fffff",
+     "colorhash": "01000000000",
+     "width": 640,
+     "height": 480,
+     "filesize": 40677
+    }
+   },
+   "gray_400.jpg": {
+    "meta": {
+     "phash": "a21f56377c394a29",
+     "dhash": "66eddbb666cddbb6",
+     "whash": "000001071f7fffff",
+     "colorhash": "07000000000",
+     "width": 400,
+     "height": 300,
+     "filesize": 13537
+    }
+   },
+   "gray_400.png": {
+    "meta": {
+     "phash": "a21f56377c394a29",
+     "dhash": "66eddbb666cddbb6",
+     "whash": "000001071f7fffff",
+     "colorhash": "07000000000",
+     "width": 640,
+     "height": 480,
+     "filesize": 42467
+    }
+   },
+   "noise_a.png": {
+    "meta": {
+     "phash": "e491f842e1feb039",
+     "dhash": "11143666c2a52282",
+     "whash": "f996deb03054b3c1",
+     "colorhash": "00000000000",
+     "width": 256,
+     "height": 256,
+     "filesize": 197174
+    }
+   },
+   "noise_a_q95.jpg": {
+    "meta": {
+     "phash": "e491f842e1feb039",
+     "dhash": "91143666c2a52282",
+     "whash": "7996deb03074b3c1",
+     "colorhash": "07249240000",
+     "width": 256,
+     "height": 256,
+     "filesize": 77350
+    }
+   },
+   "noise_changed.png": {
+    "meta": {
+     "phash": "bc1cf8c3e1c3383c",
+     "dhash": "d13436e6c2652282",
+     "whash": "f9969eb03074b3c1",
+     "colorhash": "00000008000",
+     "width": 256,
+     "height": 256,
+     "filesize": 189591
+    }
+   },
+   "photo_like_1200.jpg": {
+    "meta": {
+     "phash": "901667a7fd65a912",
+     "dhash": "66ec99b2396bcb9b",
+     "whash": "b6060dd99fb76049",
+     "colorhash": "01001200000",
+     "width": 1200,
+     "height": 800,
+     "filesize": 68740
+    }
+   },
+   "photo_like_1200_q70.jpg": {
+    "meta": {
+     "phash": "901667a7fd65a912",
+     "dhash": "66ec99b2396bcb9b",
+     "whash": "b6060dd99fb76049",
+     "colorhash": "01001200000",
+     "width": 1200,
+     "height": 800,
+     "filesize": 40686
+    }
+   },
+   "photo_like_800.png": {
+    "meta": {
+     "phash": "901667a7fd65a912",
+     "dhash": "66ec99b2396bcb9b",
+     "whash": "b6060dd99fb76049",
+     "colorhash": "01001200000",
+     "width": 800,
+     "height": 533,
+     "filesize": 209090
+    }
+   },
+   "photo_like_800_q85.jpg": {
+    "meta": {
+     "phash": "901667a7fd65a912",
+     "dhash": "66ec99b2396bcb9b",
+     "whash": "b6060dd99fb76049",
+     "colorhash": "01001200000",
+     "width": 800,
+     "height": 533,
+     "filesize": 30457
+    }
+   },
+   "rgba_320.png": {
+    "meta": {
+     "phash": "a31b74234e2d53ad",
+     "dhash": "df3e7afbe3cfde3c",
+     "whash": "0000000d3f7fffff",
+     "colorhash": "01000000200",
+     "width": 320,
+     "height": 320,
+     "filesize": 19594
+    }
+   },
+   "small_200.jpg": {
+    "meta": {
+     "phash": "8a721f70656e25cb",
+     "dhash": "bc7bf3e7dd3f7beb",
+     "whash": "000001031fffffff",
+     "colorhash": "00000000000",
+     "width": 200,
+     "height": 200,
+     "filesize": 9646
+    }
+   },
+   "small_50.png": {
+    "meta": {
+     "phash": "8b0a3d542ad5de3a",
+     "dhash": "fffffafbfdf44a5b",
+     "whash": "00013f197dfee387",
+     "colorhash": "00000000049",
+     "width": 50,
+     "height": 50,
+     "filesize": 1401
+    }
+   },
+   "square_500.bmp": {
+    "meta": {
+     "phash": "882d6e4ff8522753",
+     "dhash": "3b67ce997beedcb9",
+     "whash": "0000020f1f3fffff",
+     "colorhash": "00000000200",
+     "width": 500,
+     "height": 500,
+     "filesize": 750054
+    }
+   },
+   "square_500.png": {
+    "meta": {
+     "phash": "882d6e4ff8522753",
+     "dhash": "3b67ce997beedcb9",
+     "whash": "0000020f1f3fffff",
+     "colorhash": "00000000200",
+     "width": 500,
+     "height": 500,
+     "filesize": 28598
+    }
+   },
+   "square_500.tiff": {
+    "meta": {
+     "phash": "882d6e4ff8522753",
+     "dhash": "3b67ce997beedcb9",
+     "whash": "0000020f1f3fffff",
+     "colorhash": "00000000200",
+     "width": 500,
+     "height": 500,
+     "filesize": 750140
+    }
+   },
+   "square_500.webp": {
+    "meta": {
+     "phash": "882d6e4ff8522753",
+     "dhash": "3b67ce997beedcb9",
+     "whash": "0000020f1f3fffff",
+     "colorhash": "00000000200",
+     "width": 500,
+     "height": 500,
+     "filesize": 24106
+    }
+   },
+   "square_500_lossless.webp": {
+    "meta": {
+     "phash": "882d6e4ff8522753",
+     "dhash": "3b67ce997beedcb9",
+     "whash": "0000020f1f3fffff",
+     "colorhash": "00000000200",
+     "width": 500,
+     "height": 500,
+     "filesize": 19528
+    }
+   },
+   "tall_300x900.png": {
+    "meta": {
+     "phash": "93c2cd7a58927c87",
+     "dhash": "00cbcc18590f3cf6",
+     "whash": "fc613e0efc810f1a",
+     "colorhash": "00000000008",
+     "width": 300,
+     "height": 900,
+     "filesize": 121204
+    }
+   },
+   "tiny_16.png": {
+    "meta": {
+     "phash": "922d5836fb56232b",
+     "dhash": "f8f4fad999dcb899",
+     "whash": "040e0f0f0f6cfcfc",
+     "colorhash": "00000002200",
+     "width": 16,
+     "height": 16,
+     "filesize": 376
+    }
+   },
+   "wide_900x300.jpg": {
+    "meta": {
+     "phash": "abfad5c163b2142c",
+     "dhash": "c811370f5352deca",
+     "whash": "fcfc8183031b3f32",
+     "colorhash": "01200008001",
+     "width": 900,
+     "height": 300,
+     "filesize": 21228
+    }
+   }
+  }
+ },
+ "pair_scenarios": [
+  {
+   "phash_tolerance": 0,
+   "fine_tolerance": 2,
+   "bucket_pairs": 38,
+   "truncated": false,
+   "pairs": [
+    [
+     "grad_sunset.png",
+     "grad_sunset_480.png"
+    ],
+    [
+     "grad_sunset.png",
+     "grad_sunset_480_q80.jpg"
+    ],
+    [
+     "grad_sunset.png",
+     "grad_sunset_q60.jpg"
+    ],
+    [
+     "grad_sunset.png",
+     "grad_sunset_q90.jpg"
+    ],
+    [
+     "grad_sunset_480.png",
+     "grad_sunset_480_q80.jpg"
+    ],
+    [
+     "grad_sunset_480.png",
+     "grad_sunset_q60.jpg"
+    ],
+    [
+     "grad_sunset_480.png",
+     "grad_sunset_q90.jpg"
+    ],
+    [
+     "grad_sunset_480_q80.jpg",
+     "grad_sunset_q60.jpg"
+    ],
+    [
+     "grad_sunset_480_q80.jpg",
+     "grad_sunset_q90.jpg"
+    ],
+    [
+     "grad_sunset_480_q80.jpg",
+     "gray_400.jpg"
+    ],
+    [
+     "grad_sunset_480_q80.jpg",
+     "gray_400.png"
+    ],
+    [
+     "grad_sunset_q60.jpg",
+     "grad_sunset_q90.jpg"
+    ],
+    [
+     "grad_sunset_q60.jpg",
+     "gray_400.jpg"
+    ],
+    [
+     "grad_sunset_q60.jpg",
+     "gray_400.png"
+    ],
+    [
+     "grad_sunset_q90.jpg",
+     "gray_400.jpg"
+    ],
+    [
+     "grad_sunset_q90.jpg",
+     "gray_400.png"
+    ],
+    [
+     "gray_400.jpg",
+     "gray_400.png"
+    ],
+    [
+     "photo_like_1200.jpg",
+     "photo_like_1200_q70.jpg"
+    ],
+    [
+     "photo_like_1200.jpg",
+     "photo_like_800.png"
+    ],
+    [
+     "photo_like_1200.jpg",
+     "photo_like_800_q85.jpg"
+    ],
+    [
+     "photo_like_1200_q70.jpg",
+     "photo_like_800.png"
+    ],
+    [
+     "photo_like_1200_q70.jpg",
+     "photo_like_800_q85.jpg"
+    ],
+    [
+     "photo_like_800.png",
+     "photo_like_800_q85.jpg"
+    ],
+    [
+     "square_500.bmp",
+     "square_500.png"
+    ],
+    [
+     "square_500.bmp",
+     "square_500.tiff"
+    ],
+    [
+     "square_500.bmp",
+     "square_500.webp"
+    ],
+    [
+     "square_500.bmp",
+     "square_500_lossless.webp"
+    ],
+    [
+     "square_500.png",
+     "square_500.tiff"
+    ],
+    [
+     "square_500.png",
+     "square_500.webp"
+    ],
+    [
+     "square_500.png",
+     "square_500_lossless.webp"
+    ],
+    [
+     "square_500.tiff",
+     "square_500.webp"
+    ],
+    [
+     "square_500.tiff",
+     "square_500_lossless.webp"
+    ],
+    [
+     "square_500.webp",
+     "square_500_lossless.webp"
+    ]
+   ]
+  },
+  {
+   "phash_tolerance": 2,
+   "fine_tolerance": 2,
+   "bucket_pairs": 45,
+   "truncated": false,
+   "pairs": [
+    [
+     "grad_sunset.png",
+     "grad_sunset_480.png"
+    ],
+    [
+     "grad_sunset.png",
+     "grad_sunset_480_q80.jpg"
+    ],
+    [
+     "grad_sunset.png",
+     "grad_sunset_bright_q90.jpg"
+    ],
+    [
+     "grad_sunset.png",
+     "grad_sunset_q60.jpg"
+    ],
+    [
+     "grad_sunset.png",
+     "grad_sunset_q90.jpg"
+    ],
+    [
+     "grad_sunset_480.png",
+     "grad_sunset_480_q80.jpg"
+    ],
+    [
+     "grad_sunset_480.png",
+     "grad_sunset_bright_q90.jpg"
+    ],
+    [
+     "grad_sunset_480.png",
+     "grad_sunset_q60.jpg"
+    ],
+    [
+     "grad_sunset_480.png",
+     "grad_sunset_q90.jpg"
+    ],
+    [
+     "grad_sunset_480_q80.jpg",
+     "grad_sunset_bright_q90.jpg"
+    ],
+    [
+     "grad_sunset_480_q80.jpg",
+     "grad_sunset_q60.jpg"
+    ],
+    [
+     "grad_sunset_480_q80.jpg",
+     "grad_sunset_q90.jpg"
+    ],
+    [
+     "grad_sunset_480_q80.jpg",
+     "gray_400.jpg"
+    ],
+    [
+     "grad_sunset_480_q80.jpg",
+     "gray_400.png"
+    ],
+    [
+     "grad_sunset_bright_q90.jpg",
+     "grad_sunset_q60.jpg"
+    ],
+    [
+     "grad_sunset_bright_q90.jpg",
+     "grad_sunset_q90.jpg"
+    ],
+    [
+     "grad_sunset_bright_q90.jpg",
+     "gray_400.jpg"
+    ],
+    [
+     "grad_sunset_bright_q90.jpg",
+     "gray_400.png"
+    ],
+    [
+     "grad_sunset_q60.jpg",
+     "grad_sunset_q90.jpg"
+    ],
+    [
+     "grad_sunset_q60.jpg",
+     "gray_400.jpg"
+    ],
+    [
+     "grad_sunset_q60.jpg",
+     "gray_400.png"
+    ],
+    [
+     "grad_sunset_q90.jpg",
+     "gray_400.jpg"
+    ],
+    [
+     "grad_sunset_q90.jpg",
+     "gray_400.png"
+    ],
+    [
+     "gray_400.jpg",
+     "gray_400.png"
+    ],
+    [
+     "photo_like_1200.jpg",
+     "photo_like_1200_q70.jpg"
+    ],
+    [
+     "photo_like_1200.jpg",
+     "photo_like_800.png"
+    ],
+    [
+     "photo_like_1200.jpg",
+     "photo_like_800_q85.jpg"
+    ],
+    [
+     "photo_like_1200_q70.jpg",
+     "photo_like_800.png"
+    ],
+    [
+     "photo_like_1200_q70.jpg",
+     "photo_like_800_q85.jpg"
+    ],
+    [
+     "photo_like_800.png",
+     "photo_like_800_q85.jpg"
+    ],
+    [
+     "square_500.bmp",
+     "square_500.png"
+    ],
+    [
+     "square_500.bmp",
+     "square_500.tiff"
+    ],
+    [
+     "square_500.bmp",
+     "square_500.webp"
+    ],
+    [
+     "square_500.bmp",
+     "square_500_lossless.webp"
+    ],
+    [
+     "square_500.png",
+     "square_500.tiff"
+    ],
+    [
+     "square_500.png",
+     "square_500.webp"
+    ],
+    [
+     "square_500.png",
+     "square_500_lossless.webp"
+    ],
+    [
+     "square_500.tiff",
+     "square_500.webp"
+    ],
+    [
+     "square_500.tiff",
+     "square_500_lossless.webp"
+    ],
+    [
+     "square_500.webp",
+     "square_500_lossless.webp"
+    ]
+   ]
+  },
+  {
+   "phash_tolerance": 2,
+   "fine_tolerance": 0,
+   "bucket_pairs": 45,
+   "truncated": false,
+   "pairs": [
+    [
+     "grad_sunset.png",
+     "grad_sunset_480.png"
+    ],
+    [
+     "grad_sunset_480_q80.jpg",
+     "grad_sunset_bright_q90.jpg"
+    ],
+    [
+     "grad_sunset_480_q80.jpg",
+     "grad_sunset_q60.jpg"
+    ],
+    [
+     "grad_sunset_480_q80.jpg",
+     "grad_sunset_q90.jpg"
+    ],
+    [
+     "grad_sunset_bright_q90.jpg",
+     "grad_sunset_q60.jpg"
+    ],
+    [
+     "grad_sunset_bright_q90.jpg",
+     "grad_sunset_q90.jpg"
+    ],
+    [
+     "grad_sunset_q60.jpg",
+     "grad_sunset_q90.jpg"
+    ],
+    [
+     "gray_400.jpg",
+     "gray_400.png"
+    ],
+    [
+     "photo_like_1200.jpg",
+     "photo_like_1200_q70.jpg"
+    ],
+    [
+     "photo_like_1200.jpg",
+     "photo_like_800.png"
+    ],
+    [
+     "photo_like_1200.jpg",
+     "photo_like_800_q85.jpg"
+    ],
+    [
+     "photo_like_1200_q70.jpg",
+     "photo_like_800.png"
+    ],
+    [
+     "photo_like_1200_q70.jpg",
+     "photo_like_800_q85.jpg"
+    ],
+    [
+     "photo_like_800.png",
+     "photo_like_800_q85.jpg"
+    ],
+    [
+     "square_500.bmp",
+     "square_500.png"
+    ],
+    [
+     "square_500.bmp",
+     "square_500.tiff"
+    ],
+    [
+     "square_500.bmp",
+     "square_500.webp"
+    ],
+    [
+     "square_500.bmp",
+     "square_500_lossless.webp"
+    ],
+    [
+     "square_500.png",
+     "square_500.tiff"
+    ],
+    [
+     "square_500.png",
+     "square_500.webp"
+    ],
+    [
+     "square_500.png",
+     "square_500_lossless.webp"
+    ],
+    [
+     "square_500.tiff",
+     "square_500.webp"
+    ],
+    [
+     "square_500.tiff",
+     "square_500_lossless.webp"
+    ],
+    [
+     "square_500.webp",
+     "square_500_lossless.webp"
+    ]
+   ]
+  },
+  {
+   "phash_tolerance": 7,
+   "fine_tolerance": 2,
+   "bucket_pairs": 53,
+   "truncated": false,
+   "pairs": [
+    [
+     "grad_sunset.png",
+     "grad_sunset_480.png"
+    ],
+    [
+     "grad_sunset.png",
+     "grad_sunset_480_q80.jpg"
+    ],
+    [
+     "grad_sunset.png",
+     "grad_sunset_bright_q90.jpg"
+    ],
+    [
+     "grad_sunset.png",
+     "grad_sunset_q60.jpg"
+    ],
+    [
+     "grad_sunset.png",
+     "grad_sunset_q90.jpg"
+    ],
+    [
+     "grad_sunset_480.png",
+     "grad_sunset_480_q80.jpg"
+    ],
+    [
+     "grad_sunset_480.png",
+     "grad_sunset_bright_q90.jpg"
+    ],
+    [
+     "grad_sunset_480.png",
+     "grad_sunset_q60.jpg"
+    ],
+    [
+     "grad_sunset_480.png",
+     "grad_sunset_q90.jpg"
+    ],
+    [
+     "grad_sunset_480_q80.jpg",
+     "grad_sunset_bright_q90.jpg"
+    ],
+    [
+     "grad_sunset_480_q80.jpg",
+     "grad_sunset_q60.jpg"
+    ],
+    [
+     "grad_sunset_480_q80.jpg",
+     "grad_sunset_q90.jpg"
+    ],
+    [
+     "grad_sunset_480_q80.jpg",
+     "gray_400.jpg"
+    ],
+    [
+     "grad_sunset_480_q80.jpg",
+     "gray_400.png"
+    ],
+    [
+     "grad_sunset_bright_q90.jpg",
+     "grad_sunset_q60.jpg"
+    ],
+    [
+     "grad_sunset_bright_q90.jpg",
+     "grad_sunset_q90.jpg"
+    ],
+    [
+     "grad_sunset_bright_q90.jpg",
+     "gray_400.jpg"
+    ],
+    [
+     "grad_sunset_bright_q90.jpg",
+     "gray_400.png"
+    ],
+    [
+     "grad_sunset_q60.jpg",
+     "grad_sunset_q90.jpg"
+    ],
+    [
+     "grad_sunset_q60.jpg",
+     "gray_400.jpg"
+    ],
+    [
+     "grad_sunset_q60.jpg",
+     "gray_400.png"
+    ],
+    [
+     "grad_sunset_q90.jpg",
+     "gray_400.jpg"
+    ],
+    [
+     "grad_sunset_q90.jpg",
+     "gray_400.png"
+    ],
+    [
+     "gray_400.jpg",
+     "gray_400.png"
+    ],
+    [
+     "photo_like_1200.jpg",
+     "photo_like_1200_q70.jpg"
+    ],
+    [
+     "photo_like_1200.jpg",
+     "photo_like_800.png"
+    ],
+    [
+     "photo_like_1200.jpg",
+     "photo_like_800_q85.jpg"
+    ],
+    [
+     "photo_like_1200_q70.jpg",
+     "photo_like_800.png"
+    ],
+    [
+     "photo_like_1200_q70.jpg",
+     "photo_like_800_q85.jpg"
+    ],
+    [
+     "photo_like_800.png",
+     "photo_like_800_q85.jpg"
+    ],
+    [
+     "square_500.bmp",
+     "square_500.png"
+    ],
+    [
+     "square_500.bmp",
+     "square_500.tiff"
+    ],
+    [
+     "square_500.bmp",
+     "square_500.webp"
+    ],
+    [
+     "square_500.bmp",
+     "square_500_lossless.webp"
+    ],
+    [
+     "square_500.png",
+     "square_500.tiff"
+    ],
+    [
+     "square_500.png",
+     "square_500.webp"
+    ],
+    [
+     "square_500.png",
+     "square_500_lossless.webp"
+    ],
+    [
+     "square_500.tiff",
+     "square_500.webp"
+    ],
+    [
+     "square_500.tiff",
+     "square_500_lossless.webp"
+    ],
+    [
+     "square_500.webp",
+     "square_500_lossless.webp"
+    ]
+   ]
+  },
+  {
+   "phash_tolerance": 1,
+   "fine_tolerance": 1,
+   "bucket_pairs": 38,
+   "truncated": false,
+   "pairs": [
+    [
+     "grad_sunset.png",
+     "grad_sunset_480.png"
+    ],
+    [
+     "grad_sunset.png",
+     "grad_sunset_480_q80.jpg"
+    ],
+    [
+     "grad_sunset.png",
+     "grad_sunset_q60.jpg"
+    ],
+    [
+     "grad_sunset.png",
+     "grad_sunset_q90.jpg"
+    ],
+    [
+     "grad_sunset_480.png",
+     "grad_sunset_480_q80.jpg"
+    ],
+    [
+     "grad_sunset_480.png",
+     "grad_sunset_q60.jpg"
+    ],
+    [
+     "grad_sunset_480.png",
+     "grad_sunset_q90.jpg"
+    ],
+    [
+     "grad_sunset_480_q80.jpg",
+     "grad_sunset_q60.jpg"
+    ],
+    [
+     "grad_sunset_480_q80.jpg",
+     "grad_sunset_q90.jpg"
+    ],
+    [
+     "grad_sunset_q60.jpg",
+     "grad_sunset_q90.jpg"
+    ],
+    [
+     "gray_400.jpg",
+     "gray_400.png"
+    ],
+    [
+     "photo_like_1200.jpg",
+     "photo_like_1200_q70.jpg"
+    ],
+    [
+     "photo_like_1200.jpg",
+     "photo_like_800.png"
+    ],
+    [
+     "photo_like_1200.jpg",
+     "photo_like_800_q85.jpg"
+    ],
+    [
+     "photo_like_1200_q70.jpg",
+     "photo_like_800.png"
+    ],
+    [
+     "photo_like_1200_q70.jpg",
+     "photo_like_800_q85.jpg"
+    ],
+    [
+     "photo_like_800.png",
+     "photo_like_800_q85.jpg"
+    ],
+    [
+     "square_500.bmp",
+     "square_500.png"
+    ],
+    [
+     "square_500.bmp",
+     "square_500.tiff"
+    ],
+    [
+     "square_500.bmp",
+     "square_500.webp"
+    ],
+    [
+     "square_500.bmp",
+     "square_500_lossless.webp"
+    ],
+    [
+     "square_500.png",
+     "square_500.tiff"
+    ],
+    [
+     "square_500.png",
+     "square_500.webp"
+    ],
+    [
+     "square_500.png",
+     "square_500_lossless.webp"
+    ],
+    [
+     "square_500.tiff",
+     "square_500.webp"
+    ],
+    [
+     "square_500.tiff",
+     "square_500_lossless.webp"
+    ],
+    [
+     "square_500.webp",
+     "square_500_lossless.webp"
+    ]
+   ]
+  }
+ ],
+ "format_size": [
+  [
+   0,
+   "0 B"
+  ],
+  [
+   1,
+   "1 B"
+  ],
+  [
+   1023,
+   "1023 B"
+  ],
+  [
+   1024,
+   "1.0 KB"
+  ],
+  [
+   1536,
+   "1.5 KB"
+  ],
+  [
+   10498105,
+   "10.0 MB"
+  ],
+  [
+   5368709120,
+   "5.0 GB"
+  ]
+ ],
+ "parse_extensions": [
+  [
+   "",
+   [
+    ".bmp",
+    ".jpeg",
+    ".jpg",
+    ".png",
+    ".tiff",
+    ".webp"
+   ]
+  ],
+  [
+   ".JPG, png;gif",
+   [
+    ".gif",
+    ".jpg",
+    ".png"
+   ]
+  ],
+  [
+   "jpeg .TIFF",
+   [
+    ".jpeg",
+    ".tiff"
+   ]
+  ]
+ ]
+}

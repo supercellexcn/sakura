@@ -1,0 +1,2665 @@
+{
+ "garbled": {
+  "func_cases": [
+   {
+    "input": "僥僗僩",
+    "expected": "テスト"
+   },
+   {
+    "input": "偁偄偆偊偍",
+    "expected": "あいうえお"
+   },
+   {
+    "input": "擔杮岅",
+    "expected": "日本語"
+   },
+   {
+    "input": "拞崙岅",
+    "expected": "中国語"
+   },
+   {
+    "input": "壒惡嶌昳",
+    "expected": "音声作品"
+   },
+   {
+    "input": "僥僗僩.txt",
+    "expected": "テスト.txt"
+   },
+   {
+    "input": "僼傽僀儖柤",
+    "expected": "ファイル名"
+   },
+   {
+    "input": "拞暥",
+    "expected": "中文"
+   },
+   {
+    "input": "独杜",
+    "expected": "ｶﾀｶﾅ"
+   },
+   {
+    "input": "僥僗僩_01",
+    "expected": "テスト_01"
+   },
+   {
+    "input": "亂僥僗僩亃",
+    "expected": "【テスト】"
+   },
+   {
+    "input": "正常文件名",
+    "expected": null
+   },
+   {
+    "input": "abc.txt",
+    "expected": null
+   },
+   {
+    "input": "中文测试",
+    "expected": "ﾖﾐﾎﾄｲ簗ﾔ"
+   },
+   {
+    "input": "mixed_文件",
+    "expected": null
+   }
+  ],
+  "collect": [
+   {
+    "rel": "dir0\\僥僗僩",
+    "kind": "文件",
+    "new_name": "テスト",
+    "valid": true,
+    "reason": ""
+   },
+   {
+    "rel": "dir1\\偁偄偆偊偍",
+    "kind": "文件",
+    "new_name": "あいうえお",
+    "valid": true,
+    "reason": ""
+   },
+   {
+    "rel": "dir2\\擔杮岅",
+    "kind": "文件",
+    "new_name": "日本語",
+    "valid": true,
+    "reason": ""
+   },
+   {
+    "rel": "dir3\\拞崙岅",
+    "kind": "文件",
+    "new_name": "中国語",
+    "valid": true,
+    "reason": ""
+   },
+   {
+    "rel": "dir4\\壒惡嶌昳",
+    "kind": "文件",
+    "new_name": "音声作品",
+    "valid": true,
+    "reason": ""
+   },
+   {
+    "rel": "dir5\\僥僗僩.txt",
+    "kind": "文件",
+    "new_name": "テスト.txt",
+    "valid": true,
+    "reason": ""
+   }
+  ],
+  "apply": [
+   {
+    "rel": "dir0\\僥僗僩",
+    "status": "成功"
+   },
+   {
+    "rel": "dir1\\偁偄偆偊偍",
+    "status": "成功"
+   },
+   {
+    "rel": "dir2\\擔杮岅",
+    "status": "成功"
+   },
+   {
+    "rel": "dir3\\拞崙岅",
+    "status": "成功"
+   },
+   {
+    "rel": "dir4\\壒惡嶌昳",
+    "status": "成功"
+   },
+   {
+    "rel": "dir5\\僥僗僩.txt",
+    "status": "成功"
+   }
+  ],
+  "final_tree": [
+   "dir0",
+   "dir0\\テスト",
+   "dir1",
+   "dir1\\あいうえお",
+   "dir2",
+   "dir2\\日本語",
+   "dir3",
+   "dir3\\中国語",
+   "dir4",
+   "dir4\\音声作品",
+   "dir5",
+   "dir5\\テスト.txt"
+  ]
+ },
+ "classify": {
+  "cases": [
+   {
+    "name": "RJ123456-柚木つばめ",
+    "expected": "柚木つばめ"
+   },
+   {
+    "name": "RJ123456-秋野かえで-柚木つばめ",
+    "expected": "柚木つばめ+合作"
+   },
+   {
+    "name": "RJ1-未知声优-別の人",
+    "expected": "未知声优+合作"
+   },
+   {
+    "name": "RJ1-秋野かえで-秋野かえで",
+    "expected": "秋野かえで+合作"
+   },
+   {
+    "name": "RJ1",
+    "expected": "未知"
+   },
+   {
+    "name": "RJ1-",
+    "expected": "未知"
+   },
+   {
+    "name": "RJ1- - ",
+    "expected": "未知"
+   },
+   {
+    "name": "RJ1- 浅木式 ",
+    "expected": "浅木式"
+   },
+   {
+    "name": "RJ1-声优A-声优B-声优C",
+    "expected": "声优A+合作"
+   }
+  ]
+ },
+ "folder_compare": {
+  "differences": [
+   {
+    "side": "a",
+    "relative": "common\\child",
+    "source_rel": "common\\child",
+    "target_rel": "common\\child",
+    "folded": false
+   },
+   {
+    "side": "a",
+    "relative": "only_a",
+    "source_rel": "only_a",
+    "target_rel": "only_a",
+    "folded": false
+   },
+   {
+    "side": "a",
+    "relative": "only_a\\x",
+    "source_rel": "only_a\\x",
+    "target_rel": "only_a\\x",
+    "folded": true
+   },
+   {
+    "side": "a",
+    "relative": "only_a\\x\\y",
+    "source_rel": "only_a\\x\\y",
+    "target_rel": "only_a\\x\\y",
+    "folded": true
+   },
+   {
+    "side": "a",
+    "relative": "only_a\\z",
+    "source_rel": "only_a\\z",
+    "target_rel": "only_a\\z",
+    "folded": true
+   },
+   {
+    "side": "b",
+    "relative": "common\\other",
+    "source_rel": "common\\other",
+    "target_rel": "common\\other",
+    "folded": false
+   },
+   {
+    "side": "b",
+    "relative": "only_b\\q",
+    "source_rel": "only_b\\q",
+    "target_rel": "only_b\\q",
+    "folded": false
+   }
+  ],
+  "validate": [
+   {
+    "a": "C:\\Users\\SUPERC~1\\AppData\\Local\\Temp\\sakura-p2-bds1zw7t\\cmp_a",
+    "b": "C:\\Users\\SUPERC~1\\AppData\\Local\\Temp\\sakura-p2-bds1zw7t\\cmp_b",
+    "expected": null
+   },
+   {
+    "a": "C:\\Users\\SUPERC~1\\AppData\\Local\\Temp\\sakura-p2-bds1zw7t\\cmp_a",
+    "b": "C:\\Users\\SUPERC~1\\AppData\\Local\\Temp\\sakura-p2-bds1zw7t\\cmp_a",
+    "expected": "两个文件夹不能相同。"
+   },
+   {
+    "a": "C:\\Users\\SUPERC~1\\AppData\\Local\\Temp\\sakura-p2-bds1zw7t\\cmp_a",
+    "b": "C:\\Users\\SUPERC~1\\AppData\\Local\\Temp\\sakura-p2-bds1zw7t\\cmp_a\\only_a",
+    "expected": "两个文件夹不能互相包含，请选择两个独立的目录。"
+   },
+   {
+    "a": "",
+    "b": "C:\\Users\\SUPERC~1\\AppData\\Local\\Temp\\sakura-p2-bds1zw7t\\cmp_b",
+    "expected": "请选择两个文件夹。"
+   }
+  ],
+  "fold_nested": [
+   "a/b",
+   "x",
+   "z"
+  ]
+ },
+ "no_sound": {
+  "matches": [
+   {
+    "rel": "RJ001\\作品A\\SEなし",
+    "keyword": "SEなし",
+    "context_rel": "RJ001"
+   },
+   {
+    "rel": "RJ001\\作品B\\普通文件夹\\NoSE",
+    "keyword": "NoSE",
+    "context_rel": "RJ001"
+   },
+   {
+    "rel": "RJ001\\作品B\\普通文件夹\\sub\\効果音なし",
+    "keyword": "効果音なし",
+    "context_rel": "RJ001"
+   },
+   {
+    "rel": "RJ001\\作品C\\ＮｏＳＥ",
+    "keyword": "NoSE",
+    "context_rel": "RJ001"
+   },
+   {
+    "rel": "RJ002\\nose_lower",
+    "keyword": "NoSE",
+    "context_rel": "RJ002"
+   },
+   {
+    "rel": "RJ003\\無音效",
+    "keyword": "無音效",
+    "context_rel": "RJ003"
+   }
+  ],
+  "tree": {
+   "name": "RJ001",
+   "role": "ancestor",
+   "is_dir": true,
+   "truncated": false,
+   "path_rel": ".",
+   "children": [
+    {
+     "name": "作品A",
+     "role": "ancestor",
+     "is_dir": true,
+     "truncated": false,
+     "path_rel": "作品A",
+     "children": [
+      {
+       "name": "SEなし",
+       "role": "target",
+       "is_dir": true,
+       "truncated": false,
+       "path_rel": "作品A\\SEなし",
+       "children": [
+        {
+         "name": "嵌套命中",
+         "role": "child",
+         "is_dir": true,
+         "truncated": false,
+         "path_rel": "作品A\\SEなし\\嵌套命中",
+         "children": [
+          {
+           "name": "無音效",
+           "role": "child",
+           "is_dir": true,
+           "truncated": false,
+           "path_rel": "作品A\\SEなし\\嵌套命中\\無音效",
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "作品B",
+     "role": "normal",
+     "is_dir": true,
+     "truncated": false,
+     "path_rel": "作品B",
+     "children": [
+      {
+       "name": "普通文件夹",
+       "role": "normal",
+       "is_dir": true,
+       "truncated": false,
+       "path_rel": "作品B\\普通文件夹",
+       "children": [
+        {
+         "name": "NoSE",
+         "role": "normal",
+         "is_dir": true,
+         "truncated": false,
+         "path_rel": "作品B\\普通文件夹\\NoSE",
+         "children": []
+        },
+        {
+         "name": "sub",
+         "role": "normal",
+         "is_dir": true,
+         "truncated": false,
+         "path_rel": "作品B\\普通文件夹\\sub",
+         "children": [
+          {
+           "name": "効果音なし",
+           "role": "normal",
+           "is_dir": true,
+           "truncated": false,
+           "path_rel": "作品B\\普通文件夹\\sub\\効果音なし",
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "作品C",
+     "role": "normal",
+     "is_dir": true,
+     "truncated": false,
+     "path_rel": "作品C",
+     "children": [
+      {
+       "name": "ＮｏＳＥ",
+       "role": "normal",
+       "is_dir": true,
+       "truncated": false,
+       "path_rel": "作品C\\ＮｏＳＥ",
+       "children": []
+      }
+     ]
+    }
+   ]
+  },
+  "normalize": [
+   {
+    "input": "NoSE",
+    "expected": "nose"
+   },
+   {
+    "input": "nose",
+    "expected": "nose"
+   },
+   {
+    "input": "ＮｏＳＥ",
+    "expected": "nose"
+   },
+   {
+    "input": "SeＮａし",
+    "expected": "senaし"
+   },
+   {
+    "input": "Straße",
+    "expected": "strasse"
+   }
+  ],
+  "parse": [
+   "A",
+   "B",
+   "C"
+  ],
+  "default_keywords": [
+   "SEなし",
+   "无效果音",
+   "効果音なし",
+   "射精音なし",
+   "音声のみ",
+   "NoSE",
+   "无SE",
+   "ＳＥなし",
+   "効果音無し",
+   "SE無し",
+   "無音效"
+  ]
+ },
+ "batch": {
+  "plans": [
+   {
+    "name": "preset_unify_number",
+    "options": {
+     "recursive": false,
+     "include_dirs": false,
+     "include_ext": "",
+     "exclude_ext": "",
+     "name_regex": "",
+     "sort_by": "name",
+     "descending": false,
+     "conflict_policy": "skip",
+     "number_start": 1,
+     "number_step": 1,
+     "number_width": 0,
+     "number_style": "number",
+     "number_case": "lower",
+     "group_numbering": false,
+     "list_file": "",
+     "list_delimiter": "line",
+     "list_header": false
+    },
+    "rules": [
+     {
+      "kind": "clean",
+      "enabled": true,
+      "params": {
+       "trim": true,
+       "collapse": true,
+       "illegal": true,
+       "fullwidth": false,
+       "strip_chars": " -_."
+      }
+     },
+     {
+      "kind": "number",
+      "enabled": true,
+      "params": {
+       "position": "head",
+       "at": 0,
+       "start": 1,
+       "step": 1,
+       "width": 0,
+       "style": "number",
+       "case": "lower",
+       "connector": "_",
+       "group": false
+      }
+     }
+    ],
+    "items": [
+     {
+      "source_rel": "a.txt",
+      "original": "a.txt",
+      "target": "1_a.txt",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 1,
+      "group_index": 1,
+      "is_dir": false
+     },
+     {
+      "source_rel": "b.TXT",
+      "original": "b.TXT",
+      "target": "2_b.TXT",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 2,
+      "group_index": 2,
+      "is_dir": false
+     },
+     {
+      "source_rel": "中文 文件-01.jpg",
+      "original": "中文 文件-01.jpg",
+      "target": "3_中文 文件-01.jpg",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 3,
+      "group_index": 3,
+      "is_dir": false
+     },
+     {
+      "source_rel": "中文 文件-02.jpg",
+      "original": "中文 文件-02.jpg",
+      "target": "4_中文 文件-02.jpg",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 4,
+      "group_index": 4,
+      "is_dir": false
+     }
+    ]
+   },
+   {
+    "name": "preset_clear_number",
+    "options": {
+     "recursive": false,
+     "include_dirs": false,
+     "include_ext": "",
+     "exclude_ext": "",
+     "name_regex": "",
+     "sort_by": "name",
+     "descending": false,
+     "conflict_policy": "skip",
+     "number_start": 1,
+     "number_step": 1,
+     "number_width": 0,
+     "number_style": "number",
+     "number_case": "lower",
+     "group_numbering": false,
+     "list_file": "",
+     "list_delimiter": "line",
+     "list_header": false
+    },
+    "rules": [
+     {
+      "kind": "template",
+      "enabled": true,
+      "params": {
+       "template": "{num:3}{ext}"
+      }
+     }
+    ],
+    "items": [
+     {
+      "source_rel": "a.txt",
+      "original": "a.txt",
+      "target": "001.txt",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 1,
+      "group_index": 1,
+      "is_dir": false
+     },
+     {
+      "source_rel": "b.TXT",
+      "original": "b.TXT",
+      "target": "002.TXT",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 2,
+      "group_index": 2,
+      "is_dir": false
+     },
+     {
+      "source_rel": "中文 文件-01.jpg",
+      "original": "中文 文件-01.jpg",
+      "target": "003.jpg",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 3,
+      "group_index": 3,
+      "is_dir": false
+     },
+     {
+      "source_rel": "中文 文件-02.jpg",
+      "original": "中文 文件-02.jpg",
+      "target": "004.jpg",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 4,
+      "group_index": 4,
+      "is_dir": false
+     }
+    ]
+   },
+   {
+    "name": "preset_audio_norm",
+    "options": {
+     "recursive": true,
+     "include_dirs": true,
+     "include_ext": "",
+     "exclude_ext": "",
+     "name_regex": "",
+     "sort_by": "name",
+     "descending": false,
+     "conflict_policy": "skip",
+     "number_start": 1,
+     "number_step": 1,
+     "number_width": 0,
+     "number_style": "number",
+     "number_case": "lower",
+     "group_numbering": false,
+     "list_file": "",
+     "list_delimiter": "line",
+     "list_header": false
+    },
+    "rules": [
+     {
+      "kind": "clean",
+      "enabled": true,
+      "params": {
+       "trim": true,
+       "collapse": true,
+       "illegal": true,
+       "fullwidth": true,
+       "strip_chars": " -_."
+      }
+     },
+     {
+      "kind": "replace",
+      "enabled": true,
+      "params": {
+       "find": "\\s+",
+       "replace": "_",
+       "regex": true,
+       "case_sensitive": false,
+       "scope": "stem",
+       "all_matches": true
+      }
+     },
+     {
+      "kind": "extension",
+      "enabled": true,
+      "params": {
+       "mode": "lower",
+       "value": ""
+      }
+     }
+    ],
+    "items": [
+     {
+      "source_rel": "a.txt",
+      "original": "a.txt",
+      "target": "a.txt",
+      "status": "无变化",
+      "reason": "",
+      "selected": true,
+      "index": 1,
+      "group_index": 1,
+      "is_dir": false
+     },
+     {
+      "source_rel": "b.TXT",
+      "original": "b.TXT",
+      "target": "b.txt",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 2,
+      "group_index": 2,
+      "is_dir": false
+     },
+     {
+      "source_rel": "empty_dir",
+      "original": "empty_dir",
+      "target": "empty_dir",
+      "status": "无变化",
+      "reason": "",
+      "selected": true,
+      "index": 3,
+      "group_index": 3,
+      "is_dir": true
+     },
+     {
+      "source_rel": "sub",
+      "original": "sub",
+      "target": "sub",
+      "status": "无变化",
+      "reason": "",
+      "selected": true,
+      "index": 4,
+      "group_index": 4,
+      "is_dir": true
+     },
+     {
+      "source_rel": "中文 文件-01.jpg",
+      "original": "中文 文件-01.jpg",
+      "target": "中文_文件-01.jpg",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 5,
+      "group_index": 5,
+      "is_dir": false
+     },
+     {
+      "source_rel": "中文 文件-02.jpg",
+      "original": "中文 文件-02.jpg",
+      "target": "中文_文件-02.jpg",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 6,
+      "group_index": 6,
+      "is_dir": false
+     },
+     {
+      "source_rel": "sub\\c.txt",
+      "original": "c.txt",
+      "target": "c.txt",
+      "status": "无变化",
+      "reason": "",
+      "selected": true,
+      "index": 7,
+      "group_index": 1,
+      "is_dir": false
+     },
+     {
+      "source_rel": "sub\\d.txt",
+      "original": "d.txt",
+      "target": "d.txt",
+      "status": "无变化",
+      "reason": "",
+      "selected": true,
+      "index": 8,
+      "group_index": 2,
+      "is_dir": false
+     }
+    ]
+   },
+   {
+    "name": "preset_ext_lower",
+    "options": {
+     "recursive": false,
+     "include_dirs": false,
+     "include_ext": "",
+     "exclude_ext": "",
+     "name_regex": "",
+     "sort_by": "name",
+     "descending": false,
+     "conflict_policy": "skip",
+     "number_start": 1,
+     "number_step": 1,
+     "number_width": 0,
+     "number_style": "number",
+     "number_case": "lower",
+     "group_numbering": false,
+     "list_file": "",
+     "list_delimiter": "line",
+     "list_header": false
+    },
+    "rules": [
+     {
+      "kind": "extension",
+      "enabled": true,
+      "params": {
+       "mode": "lower",
+       "value": ""
+      }
+     }
+    ],
+    "items": [
+     {
+      "source_rel": "a.txt",
+      "original": "a.txt",
+      "target": "a.txt",
+      "status": "无变化",
+      "reason": "",
+      "selected": true,
+      "index": 1,
+      "group_index": 1,
+      "is_dir": false
+     },
+     {
+      "source_rel": "b.TXT",
+      "original": "b.TXT",
+      "target": "b.txt",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 2,
+      "group_index": 2,
+      "is_dir": false
+     },
+     {
+      "source_rel": "中文 文件-01.jpg",
+      "original": "中文 文件-01.jpg",
+      "target": "中文 文件-01.jpg",
+      "status": "无变化",
+      "reason": "",
+      "selected": true,
+      "index": 3,
+      "group_index": 3,
+      "is_dir": false
+     },
+     {
+      "source_rel": "中文 文件-02.jpg",
+      "original": "中文 文件-02.jpg",
+      "target": "中文 文件-02.jpg",
+      "status": "无变化",
+      "reason": "",
+      "selected": true,
+      "index": 4,
+      "group_index": 4,
+      "is_dir": false
+     }
+    ]
+   },
+   {
+    "name": "replace_regex_groups",
+    "options": {
+     "recursive": false,
+     "include_dirs": false,
+     "include_ext": "",
+     "exclude_ext": "",
+     "name_regex": "",
+     "sort_by": "name",
+     "descending": false,
+     "conflict_policy": "skip",
+     "number_start": 1,
+     "number_step": 1,
+     "number_width": 0,
+     "number_style": "number",
+     "number_case": "lower",
+     "group_numbering": false,
+     "list_file": "",
+     "list_delimiter": "line",
+     "list_header": false
+    },
+    "rules": [
+     {
+      "kind": "replace",
+      "enabled": true,
+      "params": {
+       "find": "(\\d+)-(\\d+)",
+       "replace": "\\2_\\1",
+       "regex": true,
+       "case_sensitive": false,
+       "scope": "stem",
+       "all_matches": true
+      }
+     }
+    ],
+    "items": [
+     {
+      "source_rel": "12-34.txt",
+      "original": "12-34.txt",
+      "target": "34_12.txt",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 1,
+      "group_index": 1,
+      "is_dir": false
+     },
+     {
+      "source_rel": "123-456-789.log",
+      "original": "123-456-789.log",
+      "target": "456_123-789.log",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 2,
+      "group_index": 2,
+      "is_dir": false
+     },
+     {
+      "source_rel": "a-b.txt",
+      "original": "a-b.txt",
+      "target": "a-b.txt",
+      "status": "无变化",
+      "reason": "",
+      "selected": true,
+      "index": 3,
+      "group_index": 3,
+      "is_dir": false
+     },
+     {
+      "source_rel": "中文 文件-01.jpg",
+      "original": "中文 文件-01.jpg",
+      "target": "中文 文件-01.jpg",
+      "status": "无变化",
+      "reason": "",
+      "selected": true,
+      "index": 4,
+      "group_index": 4,
+      "is_dir": false
+     }
+    ]
+   },
+   {
+    "name": "replace_regex_all",
+    "options": {
+     "recursive": false,
+     "include_dirs": false,
+     "include_ext": "",
+     "exclude_ext": "",
+     "name_regex": "",
+     "sort_by": "name",
+     "descending": false,
+     "conflict_policy": "skip",
+     "number_start": 1,
+     "number_step": 1,
+     "number_width": 0,
+     "number_style": "number",
+     "number_case": "lower",
+     "group_numbering": false,
+     "list_file": "",
+     "list_delimiter": "line",
+     "list_header": false
+    },
+    "rules": [
+     {
+      "kind": "replace",
+      "enabled": true,
+      "params": {
+       "find": "(\\d{3})",
+       "replace": "[\\1]",
+       "regex": true,
+       "case_sensitive": false,
+       "scope": "stem",
+       "all_matches": false
+      }
+     }
+    ],
+    "items": [
+     {
+      "source_rel": "12-34.txt",
+      "original": "12-34.txt",
+      "target": "12-34.txt",
+      "status": "无变化",
+      "reason": "",
+      "selected": true,
+      "index": 1,
+      "group_index": 1,
+      "is_dir": false
+     },
+     {
+      "source_rel": "123-456-789.log",
+      "original": "123-456-789.log",
+      "target": "[123]-456-789.log",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 2,
+      "group_index": 2,
+      "is_dir": false
+     },
+     {
+      "source_rel": "a-b.txt",
+      "original": "a-b.txt",
+      "target": "a-b.txt",
+      "status": "无变化",
+      "reason": "",
+      "selected": true,
+      "index": 3,
+      "group_index": 3,
+      "is_dir": false
+     },
+     {
+      "source_rel": "中文 文件-01.jpg",
+      "original": "中文 文件-01.jpg",
+      "target": "中文 文件-01.jpg",
+      "status": "无变化",
+      "reason": "",
+      "selected": true,
+      "index": 4,
+      "group_index": 4,
+      "is_dir": false
+     }
+    ]
+   },
+   {
+    "name": "replace_literal_case",
+    "options": {
+     "recursive": false,
+     "include_dirs": false,
+     "include_ext": "",
+     "exclude_ext": "",
+     "name_regex": "",
+     "sort_by": "name",
+     "descending": false,
+     "conflict_policy": "skip",
+     "number_start": 1,
+     "number_step": 1,
+     "number_width": 0,
+     "number_style": "number",
+     "number_case": "lower",
+     "group_numbering": false,
+     "list_file": "",
+     "list_delimiter": "line",
+     "list_header": false
+    },
+    "rules": [
+     {
+      "kind": "replace",
+      "enabled": true,
+      "params": {
+       "find": "txt",
+       "replace": "md",
+       "regex": false,
+       "case_sensitive": false,
+       "scope": "full",
+       "all_matches": true
+      }
+     }
+    ],
+    "items": [
+     {
+      "source_rel": "a.txt",
+      "original": "a.txt",
+      "target": "a.md",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 1,
+      "group_index": 1,
+      "is_dir": false
+     },
+     {
+      "source_rel": "b.TXT",
+      "original": "b.TXT",
+      "target": "b.md",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 2,
+      "group_index": 2,
+      "is_dir": false
+     },
+     {
+      "source_rel": "中文 文件-01.jpg",
+      "original": "中文 文件-01.jpg",
+      "target": "中文 文件-01.jpg",
+      "status": "无变化",
+      "reason": "",
+      "selected": true,
+      "index": 3,
+      "group_index": 3,
+      "is_dir": false
+     },
+     {
+      "source_rel": "中文 文件-02.jpg",
+      "original": "中文 文件-02.jpg",
+      "target": "中文 文件-02.jpg",
+      "status": "无变化",
+      "reason": "",
+      "selected": true,
+      "index": 4,
+      "group_index": 4,
+      "is_dir": false
+     }
+    ]
+   },
+   {
+    "name": "insert_positions",
+    "options": {
+     "recursive": false,
+     "include_dirs": false,
+     "include_ext": "",
+     "exclude_ext": "",
+     "name_regex": "",
+     "sort_by": "name",
+     "descending": false,
+     "conflict_policy": "skip",
+     "number_start": 1,
+     "number_step": 1,
+     "number_width": 0,
+     "number_style": "number",
+     "number_case": "lower",
+     "group_numbering": false,
+     "list_file": "",
+     "list_delimiter": "line",
+     "list_header": false
+    },
+    "rules": [
+     {
+      "kind": "insert",
+      "enabled": true,
+      "params": {
+       "text": "{num:2}",
+       "position": "tail",
+       "at": 0,
+       "connector": "-"
+      }
+     },
+     {
+      "kind": "delete",
+      "enabled": true,
+      "params": {
+       "mode": "first",
+       "count": 1,
+       "start": 0,
+       "length": 1,
+       "pattern": "",
+       "case_sensitive": false
+      }
+     }
+    ],
+    "items": [
+     {
+      "source_rel": "a.txt",
+      "original": "a.txt",
+      "target": "-01.txt",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 1,
+      "group_index": 1,
+      "is_dir": false
+     },
+     {
+      "source_rel": "b.TXT",
+      "original": "b.TXT",
+      "target": "-02.TXT",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 2,
+      "group_index": 2,
+      "is_dir": false
+     },
+     {
+      "source_rel": "中文 文件-01.jpg",
+      "original": "中文 文件-01.jpg",
+      "target": "文 文件-01-03.jpg",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 3,
+      "group_index": 3,
+      "is_dir": false
+     },
+     {
+      "source_rel": "中文 文件-02.jpg",
+      "original": "中文 文件-02.jpg",
+      "target": "文 文件-02-04.jpg",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 4,
+      "group_index": 4,
+      "is_dir": false
+     }
+    ]
+   },
+   {
+    "name": "delete_modes",
+    "options": {
+     "recursive": false,
+     "include_dirs": false,
+     "include_ext": "",
+     "exclude_ext": "",
+     "name_regex": "",
+     "sort_by": "name",
+     "descending": false,
+     "conflict_policy": "skip",
+     "number_start": 1,
+     "number_step": 1,
+     "number_width": 0,
+     "number_style": "number",
+     "number_case": "lower",
+     "group_numbering": false,
+     "list_file": "",
+     "list_delimiter": "line",
+     "list_header": false
+    },
+    "rules": [
+     {
+      "kind": "delete",
+      "enabled": true,
+      "params": {
+       "mode": "range",
+       "count": 1,
+       "start": 1,
+       "length": 2,
+       "pattern": "",
+       "case_sensitive": false
+      }
+     },
+     {
+      "kind": "delete",
+      "enabled": true,
+      "params": {
+       "mode": "chars",
+       "count": 1,
+       "start": 0,
+       "length": 1,
+       "pattern": "aeiou",
+       "case_sensitive": false
+      }
+     }
+    ],
+    "items": [
+     {
+      "source_rel": "a.txt",
+      "original": "a.txt",
+      "target": ".txt",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 1,
+      "group_index": 1,
+      "is_dir": false
+     },
+     {
+      "source_rel": "b.TXT",
+      "original": "b.TXT",
+      "target": "b.TXT",
+      "status": "无变化",
+      "reason": "",
+      "selected": true,
+      "index": 2,
+      "group_index": 2,
+      "is_dir": false
+     },
+     {
+      "source_rel": "中文 文件-01.jpg",
+      "original": "中文 文件-01.jpg",
+      "target": "中文件-01.jpg",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 3,
+      "group_index": 3,
+      "is_dir": false
+     },
+     {
+      "source_rel": "中文 文件-02.jpg",
+      "original": "中文 文件-02.jpg",
+      "target": "中文件-02.jpg",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 4,
+      "group_index": 4,
+      "is_dir": false
+     }
+    ]
+   },
+   {
+    "name": "clean_fullwidth",
+    "options": {
+     "recursive": true,
+     "include_dirs": false,
+     "include_ext": "",
+     "exclude_ext": "",
+     "name_regex": "",
+     "sort_by": "name",
+     "descending": false,
+     "conflict_policy": "skip",
+     "number_start": 1,
+     "number_step": 1,
+     "number_width": 0,
+     "number_style": "number",
+     "number_case": "lower",
+     "group_numbering": false,
+     "list_file": "",
+     "list_delimiter": "line",
+     "list_header": false
+    },
+    "rules": [
+     {
+      "kind": "clean",
+      "enabled": true,
+      "params": {
+       "trim": false,
+       "collapse": false,
+       "illegal": false,
+       "fullwidth": true,
+       "strip_chars": " "
+      }
+     }
+    ],
+    "items": [
+     {
+      "source_rel": "a.txt",
+      "original": "a.txt",
+      "target": "a.txt",
+      "status": "无变化",
+      "reason": "",
+      "selected": true,
+      "index": 1,
+      "group_index": 1,
+      "is_dir": false
+     },
+     {
+      "source_rel": "b.TXT",
+      "original": "b.TXT",
+      "target": "b.TXT",
+      "status": "无变化",
+      "reason": "",
+      "selected": true,
+      "index": 2,
+      "group_index": 2,
+      "is_dir": false
+     },
+     {
+      "source_rel": "中文 文件-01.jpg",
+      "original": "中文 文件-01.jpg",
+      "target": "中文 文件-01.jpg",
+      "status": "无变化",
+      "reason": "",
+      "selected": true,
+      "index": 3,
+      "group_index": 3,
+      "is_dir": false
+     },
+     {
+      "source_rel": "中文 文件-02.jpg",
+      "original": "中文 文件-02.jpg",
+      "target": "中文 文件-02.jpg",
+      "status": "无变化",
+      "reason": "",
+      "selected": true,
+      "index": 4,
+      "group_index": 4,
+      "is_dir": false
+     },
+     {
+      "source_rel": "sub\\c.txt",
+      "original": "c.txt",
+      "target": "c.txt",
+      "status": "无变化",
+      "reason": "",
+      "selected": true,
+      "index": 5,
+      "group_index": 1,
+      "is_dir": false
+     },
+     {
+      "source_rel": "sub\\d.txt",
+      "original": "d.txt",
+      "target": "d.txt",
+      "status": "无变化",
+      "reason": "",
+      "selected": true,
+      "index": 6,
+      "group_index": 2,
+      "is_dir": false
+     }
+    ]
+   },
+   {
+    "name": "number_group_reset",
+    "options": {
+     "recursive": true,
+     "include_dirs": false,
+     "include_ext": "",
+     "exclude_ext": "",
+     "name_regex": "",
+     "sort_by": "natural",
+     "descending": false,
+     "conflict_policy": "skip",
+     "number_start": 1,
+     "number_step": 1,
+     "number_width": 0,
+     "number_style": "number",
+     "number_case": "lower",
+     "group_numbering": true,
+     "list_file": "",
+     "list_delimiter": "line",
+     "list_header": false
+    },
+    "rules": [
+     {
+      "kind": "number",
+      "enabled": true,
+      "params": {
+       "position": "tail",
+       "at": 0,
+       "start": 1,
+       "step": 2,
+       "width": 0,
+       "style": "number",
+       "case": "lower",
+       "connector": "_",
+       "group": true
+      }
+     }
+    ],
+    "items": [
+     {
+      "source_rel": "a.txt",
+      "original": "a.txt",
+      "target": "a_1.txt",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 1,
+      "group_index": 1,
+      "is_dir": false
+     },
+     {
+      "source_rel": "b.TXT",
+      "original": "b.TXT",
+      "target": "b_3.TXT",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 2,
+      "group_index": 2,
+      "is_dir": false
+     },
+     {
+      "source_rel": "中文 文件-01.jpg",
+      "original": "中文 文件-01.jpg",
+      "target": "中文 文件-01_5.jpg",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 3,
+      "group_index": 3,
+      "is_dir": false
+     },
+     {
+      "source_rel": "中文 文件-02.jpg",
+      "original": "中文 文件-02.jpg",
+      "target": "中文 文件-02_7.jpg",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 4,
+      "group_index": 4,
+      "is_dir": false
+     },
+     {
+      "source_rel": "sub\\c.txt",
+      "original": "c.txt",
+      "target": "c_1.txt",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 5,
+      "group_index": 1,
+      "is_dir": false
+     },
+     {
+      "source_rel": "sub\\d.txt",
+      "original": "d.txt",
+      "target": "d_3.txt",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 6,
+      "group_index": 2,
+      "is_dir": false
+     }
+    ]
+   },
+   {
+    "name": "template_rich",
+    "options": {
+     "recursive": true,
+     "include_dirs": false,
+     "include_ext": "",
+     "exclude_ext": "",
+     "name_regex": "",
+     "sort_by": "name",
+     "descending": false,
+     "conflict_policy": "skip",
+     "number_start": 1,
+     "number_step": 1,
+     "number_width": 0,
+     "number_style": "number",
+     "number_case": "lower",
+     "group_numbering": false,
+     "list_file": "",
+     "list_delimiter": "line",
+     "list_header": false
+    },
+    "rules": [
+     {
+      "kind": "template",
+      "enabled": true,
+      "params": {
+       "template": "{folder:1}-{parent}-{index:2}-{letter}-{roman}-{size}-{mtime:%Y}-{name}{ext}"
+      }
+     }
+    ],
+    "items": [
+     {
+      "source_rel": "a.txt",
+      "original": "a.txt",
+      "target": "-basic-01-a-i-5-2023-a.txt",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 1,
+      "group_index": 1,
+      "is_dir": false
+     },
+     {
+      "source_rel": "b.TXT",
+      "original": "b.TXT",
+      "target": "-basic-02-b-ii-5-2023-b.TXT",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 2,
+      "group_index": 2,
+      "is_dir": false
+     },
+     {
+      "source_rel": "中文 文件-01.jpg",
+      "original": "中文 文件-01.jpg",
+      "target": "-basic-03-c-iii-20-2023-中文 文件-01.jpg",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 3,
+      "group_index": 3,
+      "is_dir": false
+     },
+     {
+      "source_rel": "中文 文件-02.jpg",
+      "original": "中文 文件-02.jpg",
+      "target": "-basic-04-d-iv-20-2023-中文 文件-02.jpg",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 4,
+      "group_index": 4,
+      "is_dir": false
+     },
+     {
+      "source_rel": "sub\\c.txt",
+      "original": "c.txt",
+      "target": "sub-sub-05-e-v-9-2023-c.txt",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 5,
+      "group_index": 1,
+      "is_dir": false
+     },
+     {
+      "source_rel": "sub\\d.txt",
+      "original": "d.txt",
+      "target": "sub-sub-06-f-vi-9-2023-d.txt",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 6,
+      "group_index": 2,
+      "is_dir": false
+     }
+    ]
+   },
+   {
+    "name": "case_modes",
+    "options": {
+     "recursive": true,
+     "include_dirs": false,
+     "include_ext": "",
+     "exclude_ext": "",
+     "name_regex": "",
+     "sort_by": "name",
+     "descending": false,
+     "conflict_policy": "skip",
+     "number_start": 1,
+     "number_step": 1,
+     "number_width": 0,
+     "number_style": "number",
+     "number_case": "lower",
+     "group_numbering": false,
+     "list_file": "",
+     "list_delimiter": "line",
+     "list_header": false
+    },
+    "rules": [
+     {
+      "kind": "case",
+      "enabled": true,
+      "params": {
+       "mode": "title"
+      }
+     }
+    ],
+    "items": [
+     {
+      "source_rel": "a.txt",
+      "original": "a.txt",
+      "target": "A.txt",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 1,
+      "group_index": 1,
+      "is_dir": false
+     },
+     {
+      "source_rel": "b.TXT",
+      "original": "b.TXT",
+      "target": "B.TXT",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 2,
+      "group_index": 2,
+      "is_dir": false
+     },
+     {
+      "source_rel": "中文 文件-01.jpg",
+      "original": "中文 文件-01.jpg",
+      "target": "中文 文件-01.jpg",
+      "status": "无变化",
+      "reason": "",
+      "selected": true,
+      "index": 3,
+      "group_index": 3,
+      "is_dir": false
+     },
+     {
+      "source_rel": "中文 文件-02.jpg",
+      "original": "中文 文件-02.jpg",
+      "target": "中文 文件-02.jpg",
+      "status": "无变化",
+      "reason": "",
+      "selected": true,
+      "index": 4,
+      "group_index": 4,
+      "is_dir": false
+     },
+     {
+      "source_rel": "sub\\c.txt",
+      "original": "c.txt",
+      "target": "C.txt",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 5,
+      "group_index": 1,
+      "is_dir": false
+     },
+     {
+      "source_rel": "sub\\d.txt",
+      "original": "d.txt",
+      "target": "D.txt",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 6,
+      "group_index": 2,
+      "is_dir": false
+     }
+    ]
+   },
+   {
+    "name": "hash_name",
+    "options": {
+     "recursive": false,
+     "include_dirs": false,
+     "include_ext": "",
+     "exclude_ext": "",
+     "name_regex": "",
+     "sort_by": "name",
+     "descending": false,
+     "conflict_policy": "skip",
+     "number_start": 1,
+     "number_step": 1,
+     "number_width": 0,
+     "number_style": "number",
+     "number_case": "lower",
+     "group_numbering": false,
+     "list_file": "",
+     "list_delimiter": "line",
+     "list_header": false
+    },
+    "rules": [
+     {
+      "kind": "hash",
+      "enabled": true,
+      "params": {
+       "algo": "md5",
+       "length": 8,
+       "source": "name",
+       "keep_name": true
+      }
+     }
+    ],
+    "items": [
+     {
+      "source_rel": "a.txt",
+      "original": "a.txt",
+      "target": "a_a5e54d1f.txt",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 1,
+      "group_index": 1,
+      "is_dir": false
+     },
+     {
+      "source_rel": "b.TXT",
+      "original": "b.TXT",
+      "target": "b_23494da2.TXT",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 2,
+      "group_index": 2,
+      "is_dir": false
+     },
+     {
+      "source_rel": "中文 文件-01.jpg",
+      "original": "中文 文件-01.jpg",
+      "target": "中文 文件-01_64b6be9d.jpg",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 3,
+      "group_index": 3,
+      "is_dir": false
+     },
+     {
+      "source_rel": "中文 文件-02.jpg",
+      "original": "中文 文件-02.jpg",
+      "target": "中文 文件-02_7859b669.jpg",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 4,
+      "group_index": 4,
+      "is_dir": false
+     }
+    ]
+   },
+   {
+    "name": "extension_set",
+    "options": {
+     "recursive": false,
+     "include_dirs": false,
+     "include_ext": "",
+     "exclude_ext": "",
+     "name_regex": "",
+     "sort_by": "name",
+     "descending": false,
+     "conflict_policy": "skip",
+     "number_start": 1,
+     "number_step": 1,
+     "number_width": 0,
+     "number_style": "number",
+     "number_case": "lower",
+     "group_numbering": false,
+     "list_file": "",
+     "list_delimiter": "line",
+     "list_header": false
+    },
+    "rules": [
+     {
+      "kind": "extension",
+      "enabled": true,
+      "params": {
+       "mode": "set",
+       "value": "flac"
+      }
+     }
+    ],
+    "items": [
+     {
+      "source_rel": "a.txt",
+      "original": "a.txt",
+      "target": "a.flac",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 1,
+      "group_index": 1,
+      "is_dir": false
+     },
+     {
+      "source_rel": "b.TXT",
+      "original": "b.TXT",
+      "target": "b.flac",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 2,
+      "group_index": 2,
+      "is_dir": false
+     },
+     {
+      "source_rel": "中文 文件-01.jpg",
+      "original": "中文 文件-01.jpg",
+      "target": "中文 文件-01.flac",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 3,
+      "group_index": 3,
+      "is_dir": false
+     },
+     {
+      "source_rel": "中文 文件-02.jpg",
+      "original": "中文 文件-02.jpg",
+      "target": "中文 文件-02.flac",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 4,
+      "group_index": 4,
+      "is_dir": false
+     }
+    ]
+   },
+   {
+    "name": "conflict_skip",
+    "options": {
+     "recursive": false,
+     "include_dirs": false,
+     "include_ext": "",
+     "exclude_ext": "",
+     "name_regex": "",
+     "sort_by": "name",
+     "descending": false,
+     "conflict_policy": "skip",
+     "number_start": 1,
+     "number_step": 1,
+     "number_width": 0,
+     "number_style": "number",
+     "number_case": "lower",
+     "group_numbering": false,
+     "list_file": "",
+     "list_delimiter": "line",
+     "list_header": false
+    },
+    "rules": [
+     {
+      "kind": "replace",
+      "enabled": true,
+      "params": {
+       "find": "a",
+       "replace": "b",
+       "regex": false,
+       "case_sensitive": false,
+       "scope": "stem",
+       "all_matches": true
+      }
+     }
+    ],
+    "items": [
+     {
+      "source_rel": "a.txt",
+      "original": "a.txt",
+      "target": "b.txt",
+      "status": "冲突：目标已存在",
+      "reason": "调整规则、就地改名或更改冲突策略后重试",
+      "selected": false,
+      "index": 1,
+      "group_index": 1,
+      "is_dir": false
+     },
+     {
+      "source_rel": "b.TXT",
+      "original": "b.TXT",
+      "target": "b.TXT",
+      "status": "无变化",
+      "reason": "",
+      "selected": true,
+      "index": 2,
+      "group_index": 2,
+      "is_dir": false
+     },
+     {
+      "source_rel": "中文 文件-01.jpg",
+      "original": "中文 文件-01.jpg",
+      "target": "中文 文件-01.jpg",
+      "status": "无变化",
+      "reason": "",
+      "selected": true,
+      "index": 3,
+      "group_index": 3,
+      "is_dir": false
+     },
+     {
+      "source_rel": "中文 文件-02.jpg",
+      "original": "中文 文件-02.jpg",
+      "target": "中文 文件-02.jpg",
+      "status": "无变化",
+      "reason": "",
+      "selected": true,
+      "index": 4,
+      "group_index": 4,
+      "is_dir": false
+     }
+    ]
+   },
+   {
+    "name": "conflict_suffix",
+    "options": {
+     "recursive": false,
+     "include_dirs": false,
+     "include_ext": "",
+     "exclude_ext": "",
+     "name_regex": "",
+     "sort_by": "name",
+     "descending": false,
+     "conflict_policy": "suffix",
+     "number_start": 1,
+     "number_step": 1,
+     "number_width": 0,
+     "number_style": "number",
+     "number_case": "lower",
+     "group_numbering": false,
+     "list_file": "",
+     "list_delimiter": "line",
+     "list_header": false
+    },
+    "rules": [
+     {
+      "kind": "replace",
+      "enabled": true,
+      "params": {
+       "find": "a",
+       "replace": "b",
+       "regex": false,
+       "case_sensitive": false,
+       "scope": "stem",
+       "all_matches": true
+      }
+     }
+    ],
+    "items": [
+     {
+      "source_rel": "a.txt",
+      "original": "a.txt",
+      "target": "b (1).txt",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 1,
+      "group_index": 1,
+      "is_dir": false
+     },
+     {
+      "source_rel": "b.TXT",
+      "original": "b.TXT",
+      "target": "b.TXT",
+      "status": "无变化",
+      "reason": "",
+      "selected": true,
+      "index": 2,
+      "group_index": 2,
+      "is_dir": false
+     },
+     {
+      "source_rel": "中文 文件-01.jpg",
+      "original": "中文 文件-01.jpg",
+      "target": "中文 文件-01.jpg",
+      "status": "无变化",
+      "reason": "",
+      "selected": true,
+      "index": 3,
+      "group_index": 3,
+      "is_dir": false
+     },
+     {
+      "source_rel": "中文 文件-02.jpg",
+      "original": "中文 文件-02.jpg",
+      "target": "中文 文件-02.jpg",
+      "status": "无变化",
+      "reason": "",
+      "selected": true,
+      "index": 4,
+      "group_index": 4,
+      "is_dir": false
+     }
+    ]
+   },
+   {
+    "name": "conflict_overwrite",
+    "options": {
+     "recursive": false,
+     "include_dirs": false,
+     "include_ext": "",
+     "exclude_ext": "",
+     "name_regex": "",
+     "sort_by": "name",
+     "descending": false,
+     "conflict_policy": "overwrite",
+     "number_start": 1,
+     "number_step": 1,
+     "number_width": 0,
+     "number_style": "number",
+     "number_case": "lower",
+     "group_numbering": false,
+     "list_file": "",
+     "list_delimiter": "line",
+     "list_header": false
+    },
+    "rules": [
+     {
+      "kind": "replace",
+      "enabled": true,
+      "params": {
+       "find": "a",
+       "replace": "b",
+       "regex": false,
+       "case_sensitive": false,
+       "scope": "stem",
+       "all_matches": true
+      }
+     }
+    ],
+    "items": [
+     {
+      "source_rel": "a.txt",
+      "original": "a.txt",
+      "target": "b.txt",
+      "status": "可重命名",
+      "reason": "将覆盖磁盘上已存在的同名文件",
+      "selected": true,
+      "index": 1,
+      "group_index": 1,
+      "is_dir": false
+     },
+     {
+      "source_rel": "b.TXT",
+      "original": "b.TXT",
+      "target": "b.TXT",
+      "status": "无变化",
+      "reason": "",
+      "selected": true,
+      "index": 2,
+      "group_index": 2,
+      "is_dir": false
+     },
+     {
+      "source_rel": "中文 文件-01.jpg",
+      "original": "中文 文件-01.jpg",
+      "target": "中文 文件-01.jpg",
+      "status": "无变化",
+      "reason": "",
+      "selected": true,
+      "index": 3,
+      "group_index": 3,
+      "is_dir": false
+     },
+     {
+      "source_rel": "中文 文件-02.jpg",
+      "original": "中文 文件-02.jpg",
+      "target": "中文 文件-02.jpg",
+      "status": "无变化",
+      "reason": "",
+      "selected": true,
+      "index": 4,
+      "group_index": 4,
+      "is_dir": false
+     }
+    ]
+   },
+   {
+    "name": "list_mapping",
+    "options": {
+     "recursive": false,
+     "include_dirs": false,
+     "include_ext": "",
+     "exclude_ext": "",
+     "name_regex": "",
+     "sort_by": "name",
+     "descending": false,
+     "conflict_policy": "skip",
+     "number_start": 1,
+     "number_step": 1,
+     "number_width": 0,
+     "number_style": "number",
+     "number_case": "lower",
+     "group_numbering": false,
+     "list_file": "C:\\Users\\SUPERC~1\\AppData\\Local\\Temp\\sakura-p2-bds1zw7t\\batch\\names.csv",
+     "list_delimiter": "csv",
+     "list_header": true
+    },
+    "rules": [
+     {
+      "kind": "list",
+      "enabled": true,
+      "params": {
+       "column": 1,
+       "fallback": "skip"
+      }
+     }
+    ],
+    "items": [
+     {
+      "source_rel": "01.txt",
+      "original": "01.txt",
+      "target": "甲.txt",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 1,
+      "group_index": 1,
+      "is_dir": false
+     },
+     {
+      "source_rel": "02.txt",
+      "original": "02.txt",
+      "target": "乙.txt",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 2,
+      "group_index": 2,
+      "is_dir": false
+     },
+     {
+      "source_rel": "03.txt",
+      "original": "03.txt",
+      "target": "丙.txt",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 3,
+      "group_index": 3,
+      "is_dir": false
+     },
+     {
+      "source_rel": "04.txt",
+      "original": "04.txt",
+      "target": ".txt",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 4,
+      "group_index": 4,
+      "is_dir": false
+     }
+    ]
+   },
+   {
+    "name": "list_mapping_keep",
+    "options": {
+     "recursive": false,
+     "include_dirs": false,
+     "include_ext": "",
+     "exclude_ext": "",
+     "name_regex": "",
+     "sort_by": "name",
+     "descending": false,
+     "conflict_policy": "skip",
+     "number_start": 1,
+     "number_step": 1,
+     "number_width": 0,
+     "number_style": "number",
+     "number_case": "lower",
+     "group_numbering": false,
+     "list_file": "C:\\Users\\SUPERC~1\\AppData\\Local\\Temp\\sakura-p2-bds1zw7t\\batch\\names.csv",
+     "list_delimiter": "csv",
+     "list_header": true
+    },
+    "rules": [
+     {
+      "kind": "list",
+      "enabled": true,
+      "params": {
+       "column": 1,
+       "fallback": "keep"
+      }
+     }
+    ],
+    "items": [
+     {
+      "source_rel": "01.txt",
+      "original": "01.txt",
+      "target": "甲.txt",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 1,
+      "group_index": 1,
+      "is_dir": false
+     },
+     {
+      "source_rel": "02.txt",
+      "original": "02.txt",
+      "target": "乙.txt",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 2,
+      "group_index": 2,
+      "is_dir": false
+     },
+     {
+      "source_rel": "03.txt",
+      "original": "03.txt",
+      "target": "丙.txt",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 3,
+      "group_index": 3,
+      "is_dir": false
+     },
+     {
+      "source_rel": "04.txt",
+      "original": "04.txt",
+      "target": "04.txt",
+      "status": "无变化",
+      "reason": "",
+      "selected": true,
+      "index": 4,
+      "group_index": 4,
+      "is_dir": false
+     }
+    ]
+   },
+   {
+    "name": "sort_name",
+    "options": {
+     "recursive": false,
+     "include_dirs": false,
+     "include_ext": "",
+     "exclude_ext": "",
+     "name_regex": "",
+     "sort_by": "name",
+     "descending": false,
+     "conflict_policy": "skip",
+     "number_start": 1,
+     "number_step": 1,
+     "number_width": 0,
+     "number_style": "number",
+     "number_case": "lower",
+     "group_numbering": false,
+     "list_file": "",
+     "list_delimiter": "line",
+     "list_header": false
+    },
+    "rules": [
+     {
+      "kind": "number",
+      "enabled": true,
+      "params": {
+       "position": "head",
+       "at": 0,
+       "start": 1,
+       "step": 1,
+       "width": 0,
+       "style": "number",
+       "case": "lower",
+       "connector": "_",
+       "group": false
+      }
+     }
+    ],
+    "items": [
+     {
+      "source_rel": "a.png",
+      "original": "a.png",
+      "target": "1_a.png",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 1,
+      "group_index": 1,
+      "is_dir": false
+     },
+     {
+      "source_rel": "b.jpg",
+      "original": "b.jpg",
+      "target": "2_b.jpg",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 2,
+      "group_index": 2,
+      "is_dir": false
+     },
+     {
+      "source_rel": "File1.TXT",
+      "original": "File1.TXT",
+      "target": "3_File1.TXT",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 3,
+      "group_index": 3,
+      "is_dir": false
+     },
+     {
+      "source_rel": "file10.txt",
+      "original": "file10.txt",
+      "target": "4_file10.txt",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 4,
+      "group_index": 4,
+      "is_dir": false
+     },
+     {
+      "source_rel": "file2.txt",
+      "original": "file2.txt",
+      "target": "5_file2.txt",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 5,
+      "group_index": 5,
+      "is_dir": false
+     }
+    ]
+   },
+   {
+    "name": "sort_natural",
+    "options": {
+     "recursive": false,
+     "include_dirs": false,
+     "include_ext": "",
+     "exclude_ext": "",
+     "name_regex": "",
+     "sort_by": "natural",
+     "descending": false,
+     "conflict_policy": "skip",
+     "number_start": 1,
+     "number_step": 1,
+     "number_width": 0,
+     "number_style": "number",
+     "number_case": "lower",
+     "group_numbering": false,
+     "list_file": "",
+     "list_delimiter": "line",
+     "list_header": false
+    },
+    "rules": [
+     {
+      "kind": "number",
+      "enabled": true,
+      "params": {
+       "position": "head",
+       "at": 0,
+       "start": 1,
+       "step": 1,
+       "width": 0,
+       "style": "number",
+       "case": "lower",
+       "connector": "_",
+       "group": false
+      }
+     }
+    ],
+    "items": [
+     {
+      "source_rel": "a.png",
+      "original": "a.png",
+      "target": "1_a.png",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 1,
+      "group_index": 1,
+      "is_dir": false
+     },
+     {
+      "source_rel": "b.jpg",
+      "original": "b.jpg",
+      "target": "2_b.jpg",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 2,
+      "group_index": 2,
+      "is_dir": false
+     },
+     {
+      "source_rel": "File1.TXT",
+      "original": "File1.TXT",
+      "target": "3_File1.TXT",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 3,
+      "group_index": 3,
+      "is_dir": false
+     },
+     {
+      "source_rel": "file2.txt",
+      "original": "file2.txt",
+      "target": "4_file2.txt",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 4,
+      "group_index": 4,
+      "is_dir": false
+     },
+     {
+      "source_rel": "file10.txt",
+      "original": "file10.txt",
+      "target": "5_file10.txt",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 5,
+      "group_index": 5,
+      "is_dir": false
+     }
+    ]
+   },
+   {
+    "name": "sort_ext",
+    "options": {
+     "recursive": false,
+     "include_dirs": false,
+     "include_ext": "",
+     "exclude_ext": "",
+     "name_regex": "",
+     "sort_by": "ext",
+     "descending": false,
+     "conflict_policy": "skip",
+     "number_start": 1,
+     "number_step": 1,
+     "number_width": 0,
+     "number_style": "number",
+     "number_case": "lower",
+     "group_numbering": false,
+     "list_file": "",
+     "list_delimiter": "line",
+     "list_header": false
+    },
+    "rules": [
+     {
+      "kind": "number",
+      "enabled": true,
+      "params": {
+       "position": "head",
+       "at": 0,
+       "start": 1,
+       "step": 1,
+       "width": 0,
+       "style": "number",
+       "case": "lower",
+       "connector": "_",
+       "group": false
+      }
+     }
+    ],
+    "items": [
+     {
+      "source_rel": "b.jpg",
+      "original": "b.jpg",
+      "target": "1_b.jpg",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 1,
+      "group_index": 1,
+      "is_dir": false
+     },
+     {
+      "source_rel": "a.png",
+      "original": "a.png",
+      "target": "2_a.png",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 2,
+      "group_index": 2,
+      "is_dir": false
+     },
+     {
+      "source_rel": "File1.TXT",
+      "original": "File1.TXT",
+      "target": "3_File1.TXT",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 3,
+      "group_index": 3,
+      "is_dir": false
+     },
+     {
+      "source_rel": "file10.txt",
+      "original": "file10.txt",
+      "target": "4_file10.txt",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 4,
+      "group_index": 4,
+      "is_dir": false
+     },
+     {
+      "source_rel": "file2.txt",
+      "original": "file2.txt",
+      "target": "5_file2.txt",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 5,
+      "group_index": 5,
+      "is_dir": false
+     }
+    ]
+   },
+   {
+    "name": "sort_size_desc",
+    "options": {
+     "recursive": false,
+     "include_dirs": false,
+     "include_ext": "",
+     "exclude_ext": "",
+     "name_regex": "",
+     "sort_by": "size",
+     "descending": true,
+     "conflict_policy": "skip",
+     "number_start": 1,
+     "number_step": 1,
+     "number_width": 0,
+     "number_style": "number",
+     "number_case": "lower",
+     "group_numbering": false,
+     "list_file": "",
+     "list_delimiter": "line",
+     "list_header": false
+    },
+    "rules": [
+     {
+      "kind": "number",
+      "enabled": true,
+      "params": {
+       "position": "head",
+       "at": 0,
+       "start": 1,
+       "step": 1,
+       "width": 0,
+       "style": "number",
+       "case": "lower",
+       "connector": "_",
+       "group": false
+      }
+     }
+    ],
+    "items": [
+     {
+      "source_rel": "file10.txt",
+      "original": "file10.txt",
+      "target": "1_file10.txt",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 1,
+      "group_index": 1,
+      "is_dir": false
+     },
+     {
+      "source_rel": "file2.txt",
+      "original": "file2.txt",
+      "target": "2_file2.txt",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 2,
+      "group_index": 2,
+      "is_dir": false
+     },
+     {
+      "source_rel": "File1.TXT",
+      "original": "File1.TXT",
+      "target": "3_File1.TXT",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 3,
+      "group_index": 3,
+      "is_dir": false
+     },
+     {
+      "source_rel": "b.jpg",
+      "original": "b.jpg",
+      "target": "4_b.jpg",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 4,
+      "group_index": 4,
+      "is_dir": false
+     },
+     {
+      "source_rel": "a.png",
+      "original": "a.png",
+      "target": "5_a.png",
+      "status": "可重命名",
+      "reason": "",
+      "selected": true,
+      "index": 5,
+      "group_index": 5,
+      "is_dir": false
+     }
+    ]
+   }
+  ]
+ },
+ "flac": {
+  "format_size": [
+   {
+    "value": 0,
+    "expected": "0B"
+   },
+   {
+    "value": 1,
+    "expected": "1B"
+   },
+   {
+    "value": 1023,
+    "expected": "1023B"
+   },
+   {
+    "value": 1024,
+    "expected": "1.0KB"
+   },
+   {
+    "value": 1536,
+    "expected": "1.5KB"
+   },
+   {
+    "value": 1048576,
+    "expected": "1.0MB"
+   },
+   {
+    "value": 5000000000,
+    "expected": "4.7GB"
+   }
+  ],
+  "wav_parse": true
+ }
+}

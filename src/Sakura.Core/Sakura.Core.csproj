@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Sakura.Core</RootNamespace>
+    <AssemblyName>Sakura.Core</AssemblyName>
+  </PropertyGroup>
+</Project>

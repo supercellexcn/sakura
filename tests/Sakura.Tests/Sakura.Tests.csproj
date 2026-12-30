@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Sakura.Tests</RootNamespace>
+    <AssemblyName>Sakura.Tests</AssemblyName>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Sakura.Core\Sakura.Core.csproj" />
+    <ProjectReference Include="..\..\src\Sakura.Platform\Sakura.Platform.csproj" />
+    <ProjectReference Include="..\..\src\Sakura.App\Sakura.App.csproj" />
+  </ItemGroup>
+</Project>
