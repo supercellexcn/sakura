@@ -6,29 +6,48 @@ import os
 import subprocess
 from pathlib import Path
 
-SUPPORTED_EXTENSIONS = {
+IMAGE_EXTENSIONS = {
     ".jpg",
     ".jpeg",
     ".png",
+}
+
+AUDIO_EXTENSIONS = {
     ".wav",
     ".mp3",
     ".flac",
 }
 
-
-def is_supported(path: str | Path) -> bool:
-    return Path(path).suffix.lower() in SUPPORTED_EXTENSIONS
+SUPPORTED_EXTENSIONS = IMAGE_EXTENSIONS | AUDIO_EXTENSIONS
 
 
-def collect_supported_files(root: str | Path) -> list[Path]:
-    """递归收集目录下支持校验的文件。"""
+def is_supported(
+    path: str | Path,
+    images: bool = True,
+    audio: bool = True,
+) -> bool:
+    """按勾选类别判断扩展名是否在支持名单内。"""
+    suffix = Path(path).suffix.lower()
+    if images and suffix in IMAGE_EXTENSIONS:
+        return True
+    if audio and suffix in AUDIO_EXTENSIONS:
+        return True
+    return False
+
+
+def collect_supported_files(
+    root: str | Path,
+    images: bool = True,
+    audio: bool = True,
+) -> list[Path]:
+    """递归收集目录下支持校验的文件（按类别过滤）。"""
     root = Path(root)
     files: list[Path] = []
 
     for current, _dirs, names in os.walk(root):
         for name in names:
             path = Path(current) / name
-            if is_supported(path):
+            if is_supported(path, images=images, audio=audio):
                 files.append(path)
 
     files.sort(key=lambda item: str(item).casefold())

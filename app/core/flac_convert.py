@@ -8,7 +8,7 @@ import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 
-from .media_check import check_file
+from .media_check import check_file, is_supported
 
 _UNITS = ("B", "KB", "MB", "GB", "TB")
 
@@ -134,6 +134,30 @@ def copy_file(source: str | Path, target: str | Path) -> tuple[bool, str]:
 def verify_flac(ffmpeg: str, path: str | Path) -> tuple[bool, str]:
     """用 FFmpeg 解码校验 FLAC 是否完整。"""
     return check_file(ffmpeg, path)
+
+
+def copy_and_verify(
+    ffmpeg: str,
+    source: str | Path,
+    target: str | Path,
+    on_verify=None,
+) -> tuple[bool, str, bool]:
+    """复制非 WAV 文件；完整性校验名单内的格式在复制成功后再校验。
+
+    返回 (是否成功, 失败详情, 是否执行了校验)。
+    """
+    ok, detail = copy_file(source, target)
+    if not ok:
+        return False, detail, False
+    if not is_supported(source):
+        return True, "", False
+    if on_verify is not None:
+        on_verify()
+    ok, detail = verify_flac(ffmpeg, target)
+    if ok:
+        return True, "", True
+    message = f"复制后校验失败：{detail}" if detail else "复制后校验失败。"
+    return False, message, True
 
 
 def _run_kwargs(timeout: int) -> dict:

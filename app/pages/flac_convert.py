@@ -21,10 +21,11 @@ from ..core.flac_convert import (
     collect_convert_items,
     collect_flac_files,
     convert_to_flac,
-    copy_file,
+    copy_and_verify,
     format_size,
     verify_flac,
 )
+from ..core.media_check import is_supported
 from ..services import AppServices
 from ..widgets import (
     BusyButton,
@@ -123,7 +124,14 @@ class _FlacWorker(QThread):
                         )
             else:
                 self.activity.emit("复制", str(item.source))
-                ok, detail = copy_file(item.source, item.target)
+                ok, detail, _verified = copy_and_verify(
+                    self._ffmpeg,
+                    item.source,
+                    item.target,
+                    on_verify=lambda: self.activity.emit(
+                        "校验", str(item.target)
+                    ),
+                )
 
             result_size = _size_or_none(item.target) if ok else None
             results.append(
@@ -187,7 +195,7 @@ class FlacConvertPage(BasePage):
         actions.addStretch(1)
         body.addLayout(actions)
 
-        self._status = status_label("请选择源路径与目标路径。")
+        self._status = status_label("请选择源路径与目标路径；名单内的图片 / 音频复制后会校验。")
         body.addWidget(self._status)
 
         self._progress = QProgressBar()
@@ -416,6 +424,8 @@ class FlacConvertPage(BasePage):
                 line = f"校验：{item.target}"
             elif item.source.suffix.lower() == ".wav":
                 line = f"转码：{item.source} -> {item.target}"
+            elif is_supported(item.source):
+                line = f"复制并校验：{item.source} -> {item.target}"
             else:
                 line = f"复制：{item.source} -> {item.target}"
 

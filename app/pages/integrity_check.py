@@ -26,6 +26,7 @@ from ..core.media_check import (
 from ..services import AppServices
 from ..widgets import (
     BusyButton,
+    CheckBox,
     configure_table,
     secondary_button,
     status_label,
@@ -99,9 +100,18 @@ class IntegrityCheckPage(BasePage):
         self._pick_folder_button.clicked.connect(self._pick_folder)
         self._clear_button = secondary_button("清空列表")
         self._clear_button.clicked.connect(self._clear)
+        self._images_check = CheckBox("图片")
+        self._images_check.setChecked(True)
+        self._images_check.toggled.connect(self._on_scope_toggled)
+        self._audio_check = CheckBox("音频")
+        self._audio_check.setChecked(True)
+        self._audio_check.toggled.connect(self._on_scope_toggled)
         choices.addWidget(self._pick_files_button)
         choices.addWidget(self._pick_folder_button)
         choices.addWidget(self._clear_button)
+        choices.addSpacing(16)
+        choices.addWidget(self._images_check)
+        choices.addWidget(self._audio_check)
         choices.addStretch(1)
         body.addLayout(choices)
 
@@ -156,7 +166,16 @@ class IntegrityCheckPage(BasePage):
         stop_worker(self._worker)
 
     # ---------------- 选择文件 ----------------
+    def _scope(self) -> tuple[bool, bool]:
+        return self._images_check.isChecked(), self._audio_check.isChecked()
+
+    def _on_scope_toggled(self, _checked: bool) -> None:
+        images, audio = self._scope()
+        if not images and not audio:
+            self._status.setText("请至少勾选图片或音频。")
+
     def _add_files(self, paths: list[str]) -> None:
+        images, audio = self._scope()
         skipped = 0
         added = 0
         existing = {
@@ -166,7 +185,7 @@ class IntegrityCheckPage(BasePage):
 
         for raw in paths:
             path = Path(raw)
-            if not is_supported(path):
+            if not is_supported(path, images=images, audio=audio):
                 skipped += 1
                 continue
 
@@ -209,6 +228,10 @@ class IntegrityCheckPage(BasePage):
             self._add_files(paths)
 
     def _pick_folder(self) -> None:
+        images, audio = self._scope()
+        if not images and not audio:
+            self._status.setText("请至少勾选图片或音频。")
+            return
         directory = QFileDialog.getExistingDirectory(
             self, "选择要校验的文件夹"
         )
@@ -217,7 +240,9 @@ class IntegrityCheckPage(BasePage):
 
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
         try:
-            files = collect_supported_files(directory)
+            files = collect_supported_files(
+                directory, images=images, audio=audio
+            )
         finally:
             QApplication.restoreOverrideCursor()
 
@@ -254,6 +279,8 @@ class IntegrityCheckPage(BasePage):
         self._pick_files_button.setEnabled(not running)
         self._pick_folder_button.setEnabled(not running)
         self._clear_button.setEnabled(not running)
+        self._images_check.setEnabled(not running)
+        self._audio_check.setEnabled(not running)
         self._table.setEnabled(not running)
 
     def _start(self) -> None:
