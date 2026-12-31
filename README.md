@@ -91,6 +91,9 @@ sakura 的 C# + WPF 原生化实现，目标框架 `.NET Framework 4.8`（Window
   - UNC 判定沿用 `IsNetworkPath`（`\\server\share`、`\\?\UNC\…`、映射网络盘）；网络位置删除仍走永久删除并保留警告。
   - 超长路径回收站行为若在目标机器上不可用，页面会提示原因，文件保持原样。
 - 界面修正：
+  - 文件夹对比：`OnCompare` 原先在 `Task.Run` 内直接读取 `_rootA.Text` / `_rootB.Text`（WPF `TextBox.Text` 为线程关联的依赖属性），
+    后台线程一进入即抛跨线程异常并显示「对比失败：调用线程无法访问此对象，因为另一个线程拥有该对象。」。现改为在 UI 线程先取
+    `rootA` / `rootB` 局部变量，校验、配置保存、后台 `CompareRoots` 与日志共用，lambda 内不再访问任何控件。
   - 顶部标签栏溢出时显示左右滚动箭头，支持鼠标滚轮横向滚动、拖拽经过左右边缘自动滚动，激活/新开/重排标签会将其滚入可见区域。
   - `Styles.xaml` 增加全局隐式 `PasswordBox` 圆角主题样式（与 `TextBox` 一致：输入底色、圆角边框、焦点强调色、禁用半透明），信息补全页密码框不再显示系统原生外观。
   - 侧栏排版对齐旧版：分类标题为 18px 图标 + 标题 + 靠右箭头（新增 `Button.Sidebar` 按 `HorizontalContentAlignment` 布局）；三个功能分类之间插入 1px 分割线；底部「设置」改为占满宽度、图标与文字左对齐。

@@ -172,13 +172,15 @@ namespace Sakura.App.Pages
         private async void OnCompare(object sender, RoutedEventArgs e)
         {
             if (_busy) return;
-            if (!FolderCompare.ValidateRoots(_rootA.Text, _rootB.Text, out string error))
+            string rootA = _rootA.Text;
+            string rootB = _rootB.Text;
+            if (!FolderCompare.ValidateRoots(rootA, rootB, out string error))
             {
                 MessageDialog.Warn(PageKit.Owner(this), "无法对比", error);
                 return;
             }
-            _services.Config.Set("folder_compare/root_a", _rootA.Text, save: false);
-            _services.Config.Set("folder_compare/root_b", _rootB.Text, save: true);
+            _services.Config.Set("folder_compare/root_a", rootA, save: false);
+            _services.Config.Set("folder_compare/root_b", rootB, save: true);
             _busy = true;
             _progress.Visibility = Visibility.Visible;
             _progress.IsIndeterminate = true;
@@ -192,7 +194,7 @@ namespace Sakura.App.Pages
                 {
                     if (_busy && _progress.IsIndeterminate) PageKit.SetOk(_status, $"正在对比…… 已发现 {count} 个目录。");
                 });
-                FolderComparison cmp = await Task.Run(() => FolderCompare.CompareRoots(_rootA.Text, _rootB.Text,
+                FolderComparison cmp = await Task.Run(() => FolderCompare.CompareRoots(rootA, rootB,
                     count => ((IProgress<int>)scanProgress).Report(count), () => token.IsCancellationRequested), token);
                 if (token.IsCancellationRequested) { PageKit.SetOk(_status, "已取消。"); return; }
                 _comparison = cmp; _rootAFull = cmp.RootA; _rootBFull = cmp.RootB;
@@ -213,7 +215,7 @@ namespace Sakura.App.Pages
                 _progress.IsIndeterminate = false;
                 _progress.Maximum = 1; _progress.Value = 1;
                 PageKit.SetOk(_status, $"对比完成：A 独有 {_rows.Count(r => r.Side == "a" && !r.Folded)} 项，B 独有 {_rows.Count(r => r.Side == "b" && !r.Folded)} 项，共 {exec} 项需要搬运。");
-                _services.LogAction("文件夹对比", "对比", $"A={_rootA.Text} B={_rootB.Text} 差异 {_rows.Count} 项");
+                _services.LogAction("文件夹对比", "对比", $"A={rootA} B={rootB} 差异 {_rows.Count} 项");
             }
             catch (Exception ex) { PageKit.SetError(_status, "对比失败：" + ex.Message); }
             finally
