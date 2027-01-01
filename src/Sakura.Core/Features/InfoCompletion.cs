@@ -73,58 +73,84 @@ namespace Sakura.Core.Features
                 return result;
             }
             if (info == null) { Fail("无法获取作品信息"); return result; }
-            if (info.VoiceActors == null || info.VoiceActors.Count == 0) { Fail("页面中未找到声优"); return result; }
 
             string jpCode = string.IsNullOrEmpty(info.JpCode) ? rjCode : info.JpCode;
-            string targetName = DlsiteAudioInfo.BuildFolderName(
-                jpCode,
-                info.CnCode,
-                info.VoiceActors,
-                DlsiteAudioInfo.ShouldMarkAllAges(options.MarkAllAges, info),
-                options.VoiceSeparator,
-                options.AllAgesSeparator);
-            if (string.IsNullOrEmpty(targetName)) { Fail("无法生成合法名称"); return result; }
+            bool markAllAges = DlsiteAudioInfo.ShouldMarkAllAges(options.MarkAllAges, info);
+            bool hasActors = info.VoiceActors != null && info.VoiceActors.Count > 0;
+            string targetName = hasActors
+                ? DlsiteAudioInfo.BuildFolderName(
+                    jpCode,
+                    info.CnCode,
+                    info.VoiceActors,
+                    markAllAges,
+                    options.VoiceSeparator,
+                    options.AllAgesSeparator)
+                : null;
 
             string titleName = Naming.ToValidFilename(info.Title);
             string shownTitle = titleName.Length > 0 ? titleName : "—";
 
             if (Fs.FileExists(entry))
+            {
+                if (!hasActors) { Fail("页面中未找到声优"); return result; }
+                if (string.IsNullOrEmpty(targetName)) { Fail("无法生成合法名称"); return result; }
                 return ProcessFile(entry, targetName, shownTitle, log, Update, Fail);
+            }
 
-            return ProcessFolder(entry, info, targetName, titleName, shownTitle, log, Update, Fail);
+            return ProcessFolder(entry, info, options, jpCode, markAllAges, targetName, titleName, shownTitle, log, Update);
         }
 
         private static InfoEntryResult ProcessFolder(
-            string entry, WorkInfo info, string targetName, string titleName, string shownTitle,
-            Action<string, IList<string>> log, Action<string, string, string> update,
-            Func<string, bool> fail)
+            string entry, WorkInfo info, InfoCompletionOptions options, string jpCode, bool markAllAges,
+            string targetName, string titleName, string shownTitle,
+            Action<string, IList<string>> log, Action<string, string, string> update)
         {
             var result = new InfoEntryResult();
             string folder = entry;
             string current = folder;
+            string currentName = Path.GetFileName(folder.TrimEnd('\\', '/'));
             bool duplicated = false;
-            if (targetName != Path.GetFileName(folder.TrimEnd('\\', '/')))
+
+            // 作品文件夹已经符合规范（结构校验，容忍页面缺失的成分类信息）：跳过外层改名，只整理内层标题
+            bool standard = WorkFolderName.IsStandard(
+                currentName, jpCode, info.CnCode, markAllAges, !markAllAges && info.AgeKnown,
+                info.VoiceActors, options.VoiceSeparator, options.AllAgesSeparator);
+
+            if (standard)
             {
-                string parent = Path.GetDirectoryName(folder.TrimEnd('\\', '/'));
-                string targetPath = WorkFolder.ResolveTarget(parent, targetName, out duplicated);
-                string displayName = Path.GetFileName(targetPath);
-                update(displayName, shownTitle, "修改中");
-                try
+                targetName = currentName;
+                log("文件夹已符合规范", new[] { folder + "：跳过外层改名，只整理标题文件夹" });
+            }
+            else
+            {
+                if (info.VoiceActors == null || info.VoiceActors.Count == 0)
+                    return FailFolder(folder, "页面中未找到声优", log, update);
+                if (string.IsNullOrEmpty(targetName))
+                    return FailFolder(folder, "无法生成合法名称", log, update);
+
+                if (targetName != currentName)
                 {
-                    PathUtil.MoveFileOrDirectory(folder, targetPath);
+                    string parent = Path.GetDirectoryName(folder.TrimEnd('\\', '/'));
+                    string targetPath = WorkFolder.ResolveTarget(parent, targetName, out duplicated);
+                    string displayName = Path.GetFileName(targetPath);
+                    update(displayName, shownTitle, "修改中");
+                    try
+                    {
+                        PathUtil.MoveFileOrDirectory(folder, targetPath);
+                    }
+                    catch (Exception ex)
+                    {
+                        update(displayName, shownTitle, "失败：" + ex.Message);
+                        log("处理失败", new[] { folder + "：" + ex.Message });
+                        return result;
+                    }
+                    current = targetPath;
+                    targetName = displayName;
+                    log("重命名文件夹", new[]
+                    {
+                        folder + " -> " + targetPath + (duplicated ? "（已存在同名作品，追加标记）" : "")
+                    });
                 }
-                catch (Exception ex)
-                {
-                    update(displayName, shownTitle, "失败：" + ex.Message);
-                    log("处理失败", new[] { folder + "：" + ex.Message });
-                    return result;
-                }
-                current = targetPath;
-                targetName = displayName;
-                log("重命名文件夹", new[]
-                {
-                    folder + " -> " + targetPath + (duplicated ? "（已存在同名作品，追加标记）" : "")
-                });
             }
 
             string duplicateMark = duplicated ? "（已存在同名作品）" : "";
@@ -153,6 +179,15 @@ namespace Sakura.Core.Features
             result.Title = shownTitle;
             result.Status = doneStatus;
             return result;
+        }
+
+        private static InfoEntryResult FailFolder(
+            string folder, string reason,
+            Action<string, IList<string>> log, Action<string, string, string> update)
+        {
+            update("—", "—", "失败：" + reason);
+            log("处理失败", new[] { folder + "：" + reason });
+            return new InfoEntryResult { Ok = false, Target = "—", Title = "—", Status = "失败：" + reason };
         }
 
         private static InfoEntryResult ProcessFile(

@@ -136,7 +136,7 @@ namespace Sakura.App.Pages
         private readonly DataGrid _rulesGrid;
         private readonly ObservableCollection<RuleVm> _ruleVms = new ObservableCollection<RuleVm>();
         private readonly ComboBox _addKind = PageKit.Combo(BatchRename.RuleSpecs.Select(s => new Choice { Label = s.Label, Value = s.Kind }).ToList(), "replace");
-        private readonly ComboBox _presetCombo = new ComboBox { MinHeight = 32, MinWidth = 150, DisplayMemberPath = "Label", SelectedValuePath = "Value" };
+        private readonly ComboBox _presetCombo = new ComboBox { MinWidth = 150, DisplayMemberPath = "Label", SelectedValuePath = "Value" };
         private readonly ObservableCollection<Choice> _presetChoices = new ObservableCollection<Choice>();
         private readonly Dictionary<string, List<Rule>> _customPresets = new Dictionary<string, List<Rule>>(StringComparer.Ordinal);
         private readonly StackPanel _paramPanel = new StackPanel();

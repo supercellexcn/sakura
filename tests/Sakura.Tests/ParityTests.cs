@@ -372,6 +372,17 @@ namespace Sakura.Tests
                 }
                 var testButton = Descendants<Button>(info).FirstOrDefault(b => (b.Content as string) == "测试连接");
                 TestRunner.Check(testButton != null, "信息补全存在测试连接按钮");
+
+                // 输入框高度统一为 34（与代理模式下拉框一致），代理端口输入框加宽避免 5 位端口显示不全
+                TestRunner.Equal(ImplicitStyleHeight(typeof(TextBox)), 34d, "输入框隐式样式固定高度 34");
+                TestRunner.Equal(ImplicitStyleHeight(typeof(PasswordBox)), 34d, "密码框隐式样式固定高度 34");
+                TestRunner.Equal(ImplicitStyleHeight(typeof(ComboBox)), 34d, "下拉框隐式样式固定高度 34");
+                Style multilineStyle = (Style)Application.Current.FindResource("TextBox.Multiline");
+                TestRunner.Check(double.IsNaN(StyleHeight(multilineStyle)), "多行文本框样式保持自适应高度");
+                TestRunner.Equal(info.ProxyHostBox.Width, 180d, "代理地址输入框沿用原宽度");
+                TestRunner.Check(info.ProxyPortBox.Width >= 110, $"代理端口输入框加宽（{info.ProxyPortBox.Width}）");
+                double portTextWidth = info.ProxyPortBox.Width - 22 - 2 - 20;
+                TestRunner.Check(portTextWidth >= 60, $"代理端口输入区可容纳 5 位端口（{portTextWidth}）");
             }
 
             var dup = pages.OfType<ImageDuplicatePage>().FirstOrDefault();
@@ -415,6 +426,24 @@ namespace Sakura.Tests
             {
                 SynchronizationContext.SetSynchronizationContext(previous);
             }
+        }
+
+        /// <summary>读取样式中 Height setter 的值（Auto 返回 NaN；未设置时沿 BasedOn 查找）。</summary>
+        private static double StyleHeight(Style style)
+        {
+            if (style == null) return double.NaN;
+            foreach (Setter setter in style.Setters.OfType<Setter>())
+            {
+                if (setter.Property != FrameworkElement.HeightProperty) continue;
+                return setter.Value is double value ? value : double.NaN;
+            }
+            return style.BasedOn != null ? StyleHeight(style.BasedOn) : double.NaN;
+        }
+
+        private static double ImplicitStyleHeight(Type type)
+        {
+            object resource = Application.Current != null ? Application.Current.TryFindResource(type) : null;
+            return StyleHeight(resource as Style);
         }
 
         private static IEnumerable<T> Descendants<T>(DependencyObject root) where T : DependencyObject

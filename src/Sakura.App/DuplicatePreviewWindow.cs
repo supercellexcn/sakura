@@ -47,6 +47,7 @@ namespace Sakura.App
         private readonly Button _prevButton, _nextButton, _exportButton, _trashCurrent, _trashLow, _trashAll, _closeButton;
         private readonly ListBox _list = new ListBox { Padding = new Thickness(2) };
         private readonly StackPanel _contentPanel = new StackPanel();
+        private Grid _diagnosticTable;
         private readonly ScrollViewer _scroll = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled };
 
         internal int GroupCount => _groups.Count;
@@ -55,6 +56,7 @@ namespace Sakura.App
         internal string FooterText => _footer.Text;
         internal string CounterText => _counter.Text;
         internal int CardCheckCount => _currentChecks.Count;
+        internal Grid DiagnosticTable => _diagnosticTable;
 
         public DuplicatePreviewWindow(AppServices services)
         {
@@ -388,7 +390,7 @@ namespace Sakura.App
                 ("组内通过的重复对", group.Diagnostics.Count.ToString(CultureInfo.InvariantCulture) + " 对", "—", true)
             };
             var table = new Grid();
-            table.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(230) });
+            table.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             table.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             table.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             table.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
@@ -396,25 +398,32 @@ namespace Sakura.App
             {
                 table.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
                 var name = PageKit.Caption(rows[r].Name);
+                name.MinWidth = 200;
                 name.VerticalAlignment = VerticalAlignment.Center;
-                name.Margin = new Thickness(0, 4, 12, 4);
+                name.Margin = new Thickness(0, 4, 18, 4);
+                Grid.SetRow(name, r);
                 table.Children.Add(name);
                 var value = PageKit.Text(rows[r].Value, 12.5, false, "Brush.Text");
+                value.TextWrapping = TextWrapping.Wrap;
                 value.VerticalAlignment = VerticalAlignment.Center;
                 value.Margin = new Thickness(0, 4, 12, 4);
+                Grid.SetRow(value, r);
                 Grid.SetColumn(value, 1);
                 table.Children.Add(value);
                 var limit = PageKit.Caption(rows[r].Limit);
                 limit.VerticalAlignment = VerticalAlignment.Center;
                 limit.Margin = new Thickness(0, 4, 12, 4);
+                Grid.SetRow(limit, r);
                 Grid.SetColumn(limit, 2);
                 table.Children.Add(limit);
                 Border badge = Badge(rows[r].Passed ? "通过" : "未通过", rows[r].Passed ? "Brush.SuccessBg" : "Brush.DangerBg", rows[r].Passed ? "Brush.SuccessFg" : "Brush.DangerFg");
                 badge.VerticalAlignment = VerticalAlignment.Center;
                 badge.Margin = new Thickness(0, 4, 0, 4);
+                Grid.SetRow(badge, r);
                 Grid.SetColumn(badge, 3);
                 table.Children.Add(badge);
             }
+            _diagnosticTable = table;
             panel.Children.Add(table);
             card.Child = panel;
             return card;

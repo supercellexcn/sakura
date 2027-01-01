@@ -61,7 +61,7 @@ namespace Sakura.App.Pages
         private readonly ComboBox _proxyMode;
         private readonly ComboBox _proxyScheme;
         private readonly TextBox _proxyHost = new TextBox { Width = 180 };
-        private readonly NumericBox _proxyPort = new NumericBox { Width = 90, Minimum = 1, Maximum = 65535 };
+        private readonly NumericBox _proxyPort = new NumericBox { Width = 118, Minimum = 1, Maximum = 65535 };
         private readonly TextBox _proxyUser = new TextBox { Width = 160 };
         private readonly PasswordBox _proxyPassword = new PasswordBox { Width = 160 };
         private readonly Button _proxyTest;
@@ -482,5 +482,9 @@ namespace Sakura.App.Pages
         internal string ProxyHintText => _proxyHint.Text;
         internal bool ProxyInputsEnabled => _proxyHost.IsEnabled;
         internal NumericBox ProxyPortBox => _proxyPort;
+        internal TextBox ProxyHostBox => _proxyHost;
+        internal ComboBox ProxyModeCombo => _proxyMode;
+        internal TextBox ProxyUserBox => _proxyUser;
+        internal PasswordBox ProxyPasswordBox => _proxyPassword;
     }
 }

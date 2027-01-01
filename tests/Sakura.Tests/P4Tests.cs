@@ -30,6 +30,7 @@ namespace Sakura.Tests
             RunBuildNames(root);
             RunNaming(root);
             RunWorkFolder(root, tempRoot);
+            RunWorkFolderName();
             RunWorkflow(tempRoot);
             RunHeaders(root);
             RunDlsiteClient();
@@ -330,6 +331,114 @@ namespace Sakura.Tests
                 rj => new WorkInfo { VoiceActors = new List<string> { "声優D" }, Title = "タイトル", JpCode = "RJ05555555", AgeKnown = true },
                 (action, items) => sameLogs.Add(Tuple.Create(action, items.ToList())));
             TestRunner.Check(sameResult.Ok && sameResult.Status == "已完成" && sameLogs.Any(l => l.Item1 == "文件无需改名"), "名称已匹配的文件不改名并记录日志");
+
+            // 8) 作品文件夹已符合规范（声优顺序不同）：跳过外层改名，只整理内层标题
+            string stdRoot = Path.Combine(work, "standard");
+            Directory.CreateDirectory(stdRoot);
+            string stdName = "RJ06666666+中文+RJ07666666+全年龄-声優B-声優A";
+            string stdFolder = Path.Combine(stdRoot, stdName);
+            Directory.CreateDirectory(stdFolder);
+            File.WriteAllText(Path.Combine(stdFolder, "track.txt"), "x");
+            var stdLogs = new List<Tuple<string, List<string>>>();
+            InfoEntryResult stdResult = InfoCompletionWorkflow.ProcessEntry(
+                stdFolder,
+                new InfoCompletionOptions { MarkAllAges = true, VoiceSeparator = "-", AllAgesSeparator = "+" },
+                rj => new WorkInfo
+                {
+                    VoiceActors = new List<string> { "声優A", "声優B" }, AllAges = true, AgeKnown = true,
+                    Title = "標準タイトル", JpCode = "RJ06666666", CnCode = "RJ07666666"
+                },
+                (action, items) => stdLogs.Add(Tuple.Create(action, items.ToList())));
+            TestRunner.Check(stdResult.Ok && stdResult.Status == "已完成" && stdResult.Target == stdName,
+                "已规范的作品文件夹不改外层名并完成补全");
+            TestRunner.Check(Directory.Exists(stdFolder) && !Directory.Exists(Path.Combine(stdRoot, "RJ06666666+中文+RJ07666666+全年龄-声優A-声優B")),
+                "已规范的作品文件夹保留原名且不生成新的外层名");
+            TestRunner.Check(Directory.Exists(Path.Combine(stdFolder, "標準タイトル")) && File.Exists(Path.Combine(stdFolder, "標準タイトル", "track.txt")),
+                "已规范的作品文件夹内整理标题文件夹");
+            TestRunner.Check(!stdLogs.Any(l => l.Item1 == "重命名文件夹") && stdLogs.Any(l => l.Item1 == "文件夹已符合规范"),
+                "已规范的作品文件夹只记录跳过外层改名与整理标题日志");
+
+            // 9) 页面无声优（下架/字段缺失）且外层已规范：不失败，只整理内层标题
+            string offName = "RJ07777777-声優Z";
+            string offFolder = Path.Combine(stdRoot, offName);
+            Directory.CreateDirectory(offFolder);
+            File.WriteAllText(Path.Combine(offFolder, "voice.wav"), "v");
+            var offLogs = new List<Tuple<string, List<string>>>();
+            InfoEntryResult offResult = InfoCompletionWorkflow.ProcessEntry(
+                offFolder,
+                new InfoCompletionOptions { MarkAllAges = true, VoiceSeparator = "-", AllAgesSeparator = "+" },
+                rj => new WorkInfo { VoiceActors = new List<string>(), Title = "下架作品", JpCode = "RJ07777777", AgeKnown = false },
+                (action, items) => offLogs.Add(Tuple.Create(action, items.ToList())));
+            TestRunner.Check(offResult.Ok && offResult.Status == "已完成" && offResult.Target == offName,
+                "页面无声优但作品文件夹已规范时只整理标题");
+            TestRunner.Check(Directory.Exists(Path.Combine(offFolder, "下架作品")) && File.Exists(Path.Combine(offFolder, "下架作品", "voice.wav")),
+                "无声优时标题文件夹仍被整理");
+            TestRunner.Check(offLogs.Any(l => l.Item1 == "文件夹已符合规范") && !offLogs.Any(l => l.Item1 == "处理失败"),
+                "无声优已规范时记录跳过外层改名而非失败");
+
+            // 10) 外层不规范（缺声优段）：仍按生成名改名
+            string fixName = "RJ08888888+全年龄";
+            string fixFolder = Path.Combine(stdRoot, fixName);
+            Directory.CreateDirectory(fixFolder);
+            File.WriteAllText(Path.Combine(fixFolder, "a.txt"), "a");
+            var fixLogs = new List<Tuple<string, List<string>>>();
+            InfoEntryResult fixResult = InfoCompletionWorkflow.ProcessEntry(
+                fixFolder,
+                new InfoCompletionOptions { MarkAllAges = true, VoiceSeparator = "-", AllAgesSeparator = "+" },
+                rj => new WorkInfo
+                {
+                    VoiceActors = new List<string> { "声優C", "声優D" }, AllAges = true, AgeKnown = true,
+                    Title = "修正标题", JpCode = "RJ08888888", CnCode = ""
+                },
+                (action, items) => fixLogs.Add(Tuple.Create(action, items.ToList())));
+            string fixedName = "RJ08888888+全年龄-声優C-声優D";
+            TestRunner.Check(fixResult.Ok && fixResult.Target == fixedName && Directory.Exists(Path.Combine(stdRoot, fixedName, "修正标题")),
+                "外层不规范（缺声优）时照常改名为规范名并整理标题");
+            TestRunner.Check(fixLogs.Any(l => l.Item1 == "重命名文件夹"), "外层不规范时记录重命名文件夹日志");
+        }
+
+        // ===================== 作品文件夹规范判定 =====================
+        private static void RunWorkFolderName()
+        {
+            var actors = new List<string> { "声優A", "声優B" };
+            // 完整规范名
+            TestRunner.Check(WorkFolderName.IsStandard("RJ01234567+中文+RJ07654321+全年龄-声優A-声優B", "RJ01234567", "RJ07654321", true, false, actors, "-", "+"),
+                "规范判定：完整规范名通过");
+            // 声优顺序不敏感 + 编号大小写不敏感
+            TestRunner.Check(WorkFolderName.IsStandard("rj01234567+中文+rj07654321+全年龄-声優B-声優A", "RJ01234567", "RJ07654321", true, false, actors, "-", "+"),
+                "规范判定：声优顺序与编号大小写不敏感");
+            // 非全年龄：不带全年龄标记为规范，带全年龄标记且页面已确认非全年龄则不规范
+            TestRunner.Check(WorkFolderName.IsStandard("RJ01234567-声優A-声優B", "RJ01234567", "", false, true, actors, "-", "+"),
+                "规范判定：非全年龄不带全年龄标记通过");
+            TestRunner.Check(!WorkFolderName.IsStandard("RJ01234567+全年龄-声優A-声優B", "RJ01234567", "", false, true, actors, "-", "+"),
+                "规范判定：非全年龄带全年龄标记判为不规范");
+            TestRunner.Check(WorkFolderName.IsStandard("RJ01234567+全年龄-声優A-声優B", "RJ01234567", "", false, false, actors, "-", "+"),
+                "规范判定：年龄未知时允许保留全年龄标记");
+            // 无声优信息的页面：不校验声优段
+            TestRunner.Check(WorkFolderName.IsStandard("RJ01234567+中文+RJ07654321+全年龄-旧声优名", "RJ01234567", "RJ07654321", true, false, new List<string>(), "-", "+"),
+                "规范判定：页面无声优时不校验声优段");
+            // 页面无中文编号但文件夹保留了旧中文编号
+            TestRunner.Check(WorkFolderName.IsStandard("RJ01234567+中文+RJ07654321+全年龄-声優A-声優B", "RJ01234567", "", true, false, actors, "-", "+"),
+                "规范判定：页面缺中文编号时允许保留已有中文段");
+            // 页面中文编号与文件夹不一致
+            TestRunner.Check(!WorkFolderName.IsStandard("RJ01234567+中文+RJ07654321+全年龄-声優A-声優B", "RJ01234567", "RJ09999999", true, false, actors, "-", "+"),
+                "规范判定：中文编号不一致判为不规范");
+            // 声优缺失 / 多余
+            TestRunner.Check(!WorkFolderName.IsStandard("RJ01234567+全年龄-声優A", "RJ01234567", "", true, false, actors, "-", "+"),
+                "规范判定：缺声优判为不规范");
+            TestRunner.Check(!WorkFolderName.IsStandard("RJ01234567+全年龄-声優A-声優B-声優C", "RJ01234567", "", true, false, actors, "-", "+"),
+                "规范判定：多出声优判为不规范");
+            // 编号开头/前缀
+            TestRunner.Check(!WorkFolderName.IsStandard("RJ01234567 old", "RJ01234567", "", false, false, actors, "-", "+"),
+                "规范判定：编号后接旧名判为不规范");
+            TestRunner.Check(!WorkFolderName.IsStandard("RJ012345678-声優A-声優B", "RJ01234567", "", false, false, actors, "-", "+"),
+                "规范判定：编号前缀截断不误判");
+            // 多字符分隔符
+            TestRunner.Check(WorkFolderName.IsStandard("RJ01234567+全年龄／声優A／声優B", "RJ01234567", "", true, false, actors, "／", "+"),
+                "规范判定：多字符声优分隔符可解析");
+            // 空值
+            TestRunner.Check(!WorkFolderName.IsStandard("", "RJ01234567", "", true, false, actors, "-", "+"), "规范判定：空文件夹名不规范");
+            TestRunner.Check(!WorkFolderName.IsStandard("RJ01234567+全年龄-声優A-声優B", "", "", true, false, actors, "-", "+"), "规范判定：无编号信息不规范");
         }
 
         private static void RunHeaders(JsonObject root)

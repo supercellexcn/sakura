@@ -403,6 +403,19 @@ namespace Sakura.Tests
                     TestRunner.Check(previewWindow.FooterText.Contains("预计释放"), "预览窗底部显示预计释放空间");
                     previewWindow.SelectGroup(0);
                     TestRunner.Equal(previewWindow.CurrentIndex, 0, "预览窗选中第一组");
+                    Grid diagTable = previewWindow.DiagnosticTable;
+                    TestRunner.Check(diagTable != null && diagTable.RowDefinitions.Count == 6 && diagTable.Children.Count == 24,
+                        "三层判定诊断表为 6 行 × 4 列");
+                    if (diagTable != null)
+                    {
+                        bool eachRowOwned = true;
+                        for (int r = 0; r < 6; r++)
+                        {
+                            List<FrameworkElement> rowItems = diagTable.Children.OfType<FrameworkElement>().Where(e => Grid.GetRow(e) == r).ToList();
+                            if (rowItems.Count != 4 || rowItems.Select(Grid.GetColumn).Distinct().Count() != 4) eachRowOwned = false;
+                        }
+                        TestRunner.Check(eachRowOwned, "三层判定诊断每行元素落在独立 Grid 行与独立列（不再重叠）");
+                    }
 
                     var viewer = new Sakura.App.ImageViewerWindow(new[] { dupA, dupB }, new[] { "建议保留", "重复图片 1" });
                     TestRunner.Equal(viewer.ViewCount, 2, "整组查看器显示 2 张图片");
