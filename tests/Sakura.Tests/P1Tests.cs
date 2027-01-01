@@ -404,17 +404,21 @@ namespace Sakura.Tests
                     previewWindow.SelectGroup(0);
                     TestRunner.Equal(previewWindow.CurrentIndex, 0, "预览窗选中第一组");
                     Grid diagTable = previewWindow.DiagnosticTable;
-                    TestRunner.Check(diagTable != null && diagTable.RowDefinitions.Count == 6 && diagTable.Children.Count == 24,
-                        "三层判定诊断表为 6 行 × 4 列");
+                    TestRunner.Check(diagTable != null && diagTable.RowDefinitions.Count == 3 && diagTable.ColumnDefinitions.Count == 9 && diagTable.Children.Count == 24,
+                        "三层判定诊断表为 3 行 × 2 条（每条 4 列 + 1 间隔列）");
                     if (diagTable != null)
                     {
-                        bool eachRowOwned = true;
-                        for (int r = 0; r < 6; r++)
+                        bool grouped = true;
+                        for (int i = 0; i < 6; i++)
                         {
-                            List<FrameworkElement> rowItems = diagTable.Children.OfType<FrameworkElement>().Where(e => Grid.GetRow(e) == r).ToList();
-                            if (rowItems.Count != 4 || rowItems.Select(Grid.GetColumn).Distinct().Count() != 4) eachRowOwned = false;
+                            int row = i / 2;
+                            int baseCol = (i % 2) * 5;
+                            List<int> cols = diagTable.Children.OfType<FrameworkElement>()
+                                .Where(e => Grid.GetRow(e) == row && Grid.GetColumn(e) >= baseCol && Grid.GetColumn(e) < baseCol + 4)
+                                .Select(Grid.GetColumn).OrderBy(c => c).ToList();
+                            if (!cols.SequenceEqual(new[] { baseCol, baseCol + 1, baseCol + 2, baseCol + 3 })) grouped = false;
                         }
-                        TestRunner.Check(eachRowOwned, "三层判定诊断每行元素落在独立 Grid 行与独立列（不再重叠）");
+                        TestRunner.Check(grouped, "三层判定诊断每条占 4 列且两条分列左右（数值与阈值紧邻不拉开）");
                     }
 
                     var viewer = new Sakura.App.ImageViewerWindow(new[] { dupA, dupB }, new[] { "建议保留", "重复图片 1" });

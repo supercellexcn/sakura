@@ -389,38 +389,42 @@ namespace Sakura.App
                 ("第三层 最大连通差异区域", group.MaxArea().ToString(CultureInfo.InvariantCulture) + " px", "< " + _thresholds.LocalMinArea.ToString(CultureInfo.InvariantCulture) + " px", group.MaxArea() < _thresholds.LocalMinArea),
                 ("组内通过的重复对", group.Diagnostics.Count.ToString(CultureInfo.InvariantCulture) + " 对", "—", true)
             };
+            // 紧凑布局：每行两条诊断，每条 4 列（名称 / 数值 / 阈值 / 徽章），两组之间留固定间隔
+            const int groupColumns = 4;
+            const int gapColumn = groupColumns;
             var table = new Grid();
-            table.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-            table.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-            table.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-            table.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-            for (int r = 0; r < rows.Length; r++)
+            for (int c = 0; c < groupColumns * 2 + 1; c++)
+                table.ColumnDefinitions.Add(new ColumnDefinition { Width = c == gapColumn ? new GridLength(28) : GridLength.Auto });
+            int rowCount = (rows.Length + 1) / 2;
+            for (int r = 0; r < rowCount; r++) table.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+            for (int i = 0; i < rows.Length; i++)
             {
-                table.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
-                var name = PageKit.Caption(rows[r].Name);
-                name.MinWidth = 200;
+                int row = i / 2;
+                int col = (i % 2) * (groupColumns + 1);
+                var name = PageKit.Caption(rows[i].Name);
                 name.VerticalAlignment = VerticalAlignment.Center;
-                name.Margin = new Thickness(0, 4, 18, 4);
-                Grid.SetRow(name, r);
+                name.Margin = new Thickness(0, 4, 12, 4);
+                Grid.SetRow(name, row);
+                Grid.SetColumn(name, col);
                 table.Children.Add(name);
-                var value = PageKit.Text(rows[r].Value, 12.5, false, "Brush.Text");
+                var value = PageKit.Text(rows[i].Value, 12.5, false, "Brush.Text");
                 value.TextWrapping = TextWrapping.Wrap;
                 value.VerticalAlignment = VerticalAlignment.Center;
                 value.Margin = new Thickness(0, 4, 12, 4);
-                Grid.SetRow(value, r);
-                Grid.SetColumn(value, 1);
+                Grid.SetRow(value, row);
+                Grid.SetColumn(value, col + 1);
                 table.Children.Add(value);
-                var limit = PageKit.Caption(rows[r].Limit);
+                var limit = PageKit.Caption(rows[i].Limit);
                 limit.VerticalAlignment = VerticalAlignment.Center;
                 limit.Margin = new Thickness(0, 4, 12, 4);
-                Grid.SetRow(limit, r);
-                Grid.SetColumn(limit, 2);
+                Grid.SetRow(limit, row);
+                Grid.SetColumn(limit, col + 2);
                 table.Children.Add(limit);
-                Border badge = Badge(rows[r].Passed ? "通过" : "未通过", rows[r].Passed ? "Brush.SuccessBg" : "Brush.DangerBg", rows[r].Passed ? "Brush.SuccessFg" : "Brush.DangerFg");
+                Border badge = Badge(rows[i].Passed ? "通过" : "未通过", rows[i].Passed ? "Brush.SuccessBg" : "Brush.DangerBg", rows[i].Passed ? "Brush.SuccessFg" : "Brush.DangerFg");
                 badge.VerticalAlignment = VerticalAlignment.Center;
                 badge.Margin = new Thickness(0, 4, 0, 4);
-                Grid.SetRow(badge, r);
-                Grid.SetColumn(badge, 3);
+                Grid.SetRow(badge, row);
+                Grid.SetColumn(badge, col + 3);
                 table.Children.Add(badge);
             }
             _diagnosticTable = table;
